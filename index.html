@@ -234,7 +234,7 @@ body.touch #hlpb{grid-column:1/-1}
 #gcSum{color:#cde;font-size:13px;min-height:18px;margin:6px 0}#gcSum b{color:#ffd23f}#gcEq{font-family:inherit;font-weight:bold;margin-left:6px;padding:5px 10px;border:none;background:#5ef0ff;color:#04121a;cursor:pointer}
 .gcBt button{font-family:inherit;font-weight:bold;font-size:15px;padding:10px 26px;margin:4px;border:none;cursor:pointer}#gcSkip{background:#334c;color:#cde;position:fixed;right:14px;bottom:14px;z-index:5}#gcClose{background:#ffd23f;color:#111}
 @media (max-width:520px){#gcCards{grid-template-columns:repeat(3,1fr)}#gcBanner b{font-size:30px}}
-.ch5{font-size:12px;font-weight:bold;color:#ffd23f;margin-top:10px}.gp .sw.th{height:auto;aspect-ratio:8/5}.skg.big{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.skb .sw.th{height:auto;aspect-ratio:8/5}
+.ch5{font-size:12px;font-weight:bold;color:#ffd23f;margin-top:10px}.gp .sw.th{height:auto;aspect-ratio:8/5}.skg.big{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.skb{justify-content:flex-start}.skb .sw,.skb .sw.th{height:auto!important;aspect-ratio:8/5;font-size:18px}.skb em{display:block;height:11px;line-height:11px;font-size:8px}.skb b{display:block;height:13px;line-height:13px}.skb{box-sizing:border-box}.skg{align-items:start}.skb .sw.th{height:auto;aspect-ratio:8/5}
 .gcc .gr{display:flex;gap:12px;font-size:12px;font-weight:bold;margin:8px 0}.gpu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:6px 0}
 .gp{display:flex;flex-direction:column;background:rgba(255,210,63,.07);border:1px solid #5a4a1a;padding:5px}.gp i{display:block;height:26px;border:1px solid #000}.gp b{font-size:11px;color:#ffd23f;margin-top:3px}.gp small{font-size:9px;color:#aa9;line-height:1.3}
 .gbs{display:flex;gap:8px;margin-top:8px}.gbtn{flex:1;font-family:inherit;font-weight:bold;font-size:15px;padding:10px 6px;border:none;cursor:pointer;background:linear-gradient(135deg,#5ef0ff,#3a8bff);color:#04121a;display:flex;flex-direction:column;align-items:center}.gbtn b{font-size:12px}.gbtn small{font-size:9px;font-weight:normal}.gbtn.g10{background:linear-gradient(135deg,#ffd23f,#ff7a3d)}
@@ -260,7 +260,7 @@ body.touch #hlpb{grid-column:1/-1}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v12.1</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v12.3</span></div>
 <div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><button id="kcb"></button><button id="apb"></button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="hlp" class="pk"><div class="pkb"><div class="pkh">HOW TO PLAY</div><div class="pks">操作方法</div>
@@ -3144,7 +3144,7 @@ let SKD=(()=>{try{const o=JSON.parse(STORE.get('pixsky_skin')||'null');if(o&&o.o
 const skSave=()=>STORE.set('pixsky_skin',JSON.stringify(SKD)),skById=id=>SKINS.find(s=>s.id===id),skEq=k=>{const id=SKD.eq[k],s=id&&skById(id);return s&&(SKD.own[id]||DBG)?s:null;};
 const skinBody=()=>SKOV?(SKOV.k==='body'?SKOV:null):skEq('body'),skinSE=()=>{const b=skinBody();return b&&b.se||'';},trailSk=()=>null,trailCol=()=>null,flameId=()=>{const f=skEq('flame');if(f)return f.fl;const b=skinBody();return b&&b.fl||'';};
 const gunRate=()=>({tomcat:.95,prop:.62,stealth:1.12,spirit:.85,phoenix:1.05,t4:1.08,raven:1.15})[skinSE()]||1,hasProp=()=>{const b=skinBody();return b&&!!PROPC[b.mesh];};
-const NOZ={tomcat:{x:1.72,z:-8.1,r:.4},stealth:{x:.62,z:-6.64,r:.34},raptor:{x:.58,z:-6.85,r:.34}}; // 専用機体ごとのノズル位置（無いものは炎なし）
+const NOZ={tomcat:{x:1.72,z:-8.1,r:.4},stealth:{x:.62,z:-6.64,r:.34},raptor:{x:.72,z:-7.5,r:.34}}; // 専用機体ごとのノズル位置（無いものは炎なし）
 // ---- ☆4 の装飾（dockJetM の座標系：機首+z、主翼上面 y≈.1）----
 function skinDeco(m,sk,C1,C2,C3,ac){const d=sk.deco,R=(a,b)=>a+hash2(a*31+b*7,b*13+5)*(b-a);
  if(d==='bolt')m.mir(sd=>{const z=[3.2,1.6,1.9,.2,.5,-1.6],y=[.5,.1,.45,-.05,.35,-.1];for(let i=0;i<z.length-1;i++)obox(m,[1.36*sd,(y[i]+y[i+1])/2,(z[i]+z[i+1])/2],norm([0,y[i+1]-y[i],z[i+1]-z[i]]),[1,0,0],Math.hypot(y[i+1]-y[i],z[i+1]-z[i])+.05,.16,.04,ac,.5);
@@ -3224,19 +3224,38 @@ function skinMeshM(kind,ng){const key='skm_'+kind+(ng?'_ng':'');if(MESH[key])ret
    m.box(5.4*sd,wy-.13,-.95,.08,.06,.3,sd>0?[.2,1,.3]:[1,.2,.2],1);gear(1.4*sd,-.3,-1.1,1.25);});
   prism(m,[[0,.55,-3.2],[0,2.65,-4.75],[0,2.7,-5.4],[0,.6,-5.75]],[.1,0,0],WH);obox(m,[0,2.5,-4.95],[0,0,1],UP,.9,.32,.12,BU); // 垂直尾翼（上端が青）
   m.box(0,-.82,-.4,.5,.12,1.6,WH2);gear(0,-.5,4.4,1.25);}
- else if(kind==='raptor'){ // F-22：明るい灰色、菱形の主翼、チャイン付きの機首、台形インテーク、外傾した双尾翼、2次元ノズル
-  const G1=[.6,.62,.66],G2=[.53,.55,.59],G3=[.44,.46,.5],GD=[.62,.5,.26];
-  loft(m,[[-6.5,1.15,.42,0],[-5,1.75,.56,0],[-2,2.0,.66,.05],[1,1.72,.64,.08],[3.5,1.05,.52,.08],[5.5,.62,.4,.02],[7.4,.26,.2,-.05],[8.5,.03,.03,-.08]],6,G1,(i,k)=>k>=3?G3:(i%2?G2:G1)); // 平たい六角断面の胴体
-  loft(m,[[2.1,.03,.03,.55],[3.0,.44,.38,.58],[4.4,.46,.4,.58],[5.5,.3,.26,.52],[6.2,.03,.03,.44]],8,GD,(i,k)=>k===3&&i===1?[.85,.72,.4]:GD,true); // 金色のキャノピー
-  m.mir(sd=>{prism(m,[[1.6*sd,0,2.8],[6.1*sd,0,-1.7],[6.1*sd,0,-2.7],[1.8*sd,0,-3.5]],[0,.14,0],G1,0,G3); // 菱形の主翼（翼端を切り落とし）
-   for(let k=0;k<3;k++)m.box((2.6+k*1.1)*sd,.08,(1.3-k*1.1),.9,.01,.05,G3);
-   prism(m,[[1.5*sd,0,-3.7],[4.3*sd,0,-5.4],[4.3*sd,0,-6.4],[1.4*sd,0,-6.1]],[0,.12,0],G2,0,G3); // 水平尾翼
-   const cx=1.15*sd,tx=2.65*sd;prism(m,[[cx,.35,-2.4],[cx,.35,-5.3],[tx,3.3,-6.0],[tx,3.3,-4.5]],[.13*Math.cos(.49),-.13*Math.sin(.49)*sd,0],G2); // 外傾した双尾翼（約28°）
-   prism(m,[[1.25*sd,-.2,3.2],[2.0*sd,-.2,2.4],[2.0*sd,-.2,-.4],[1.25*sd,-.2,-.4]],[0,.65,0],G2,0,G3);obox(m,[1.66*sd,-.2,3.05],norm([.7*sd,0,.6]),UP,.95,.55,.06,[.04,.04,.05]); // 台形の空気取り入れ口
-   prism(m,[[.55*sd,.45,7.0],[1.0*sd,.1,5.2],[1.3*sd,.05,3.6],[.75*sd,.4,3.6]],[0,.04,0],G1); // 機首のチャイン
-   m.box(.58*sd,0,-6.55,.95,.4,.6,[.34,.35,.38]);m.box(.58*sd,0,-6.86,.78,.24,.05,[.35,.6,.9],.8); // 2次元推力偏向ノズル
-   m.box(6.1*sd,.05,-2.2,.06,.05,.5,sd>0?[.2,1,.3]:[1,.2,.2],1);gear(1.6*sd,-.25,-1.5,1.8);});
-  gear(0,-.3,4.8,1.8);}
+ else if(kind==='raptor'){ // F-22：菱形に近い超楕円断面を連ねた、厚みのある流線型の胴体。チャイン付きの機首、斜めのインテーク、ブレンドした主翼、外傾双尾翼、2次元ノズル
+  const G1=[.4,.42,.46],G2=[.35,.37,.41],GB=[.3,.32,.35],GL=[.85,.6,.25],DK=[.08,.08,.09],ED=[.27,.28,.31];
+  const SL=(secs,n,cf,cap)=>{const P_=(sc,k)=>{const[z,w,h,pw,xo,yo]=sc,a=k/n*6.2832+Math.PI/n,c=Math.cos(a),s_=Math.sin(a),e=2/pw;return[xo+w*Math.sign(c)*Math.pow(Math.abs(c),e),yo+h*Math.sign(s_)*Math.pow(Math.abs(s_),e),z];};
+   for(let i=0;i<secs.length-1;i++){const A=secs[i],B=secs[i+1],ctr=[(A[4]+B[4])/2,(A[5]+B[5])/2,(A[0]+B[0])/2];for(let k=0;k<n;k++){const a=k/n*6.2832+Math.PI/n,dn=Math.sin(a)<-.2;qOut(m,P_(A,k),P_(A,k+1),P_(B,k+1),P_(B,k),ctr,cf(i,k,dn));}}
+   if(cap){const L=secs[secs.length-1],c=[L[4],L[5],L[0]];for(let k=0;k<n;k++)tOut(m,c,P_(L,k),P_(L,k+1),[L[4],L[5],L[0]+5],cap);}};
+  // 胴体：機首は菱形（チャイン）、中央は幅広く厚い（インテーク＋主翼付け根を含む）、後端は2つのノズルへ絞る
+  SL([[9.2,.02,.02,1.6,0,-.05],[8.5,.3,.2,1.6,0,0],[7.5,.62,.36,1.7,0,.05],[6.3,.92,.5,1.8,0,.1],[5.0,1.15,.6,1.9,0,.14],[3.7,1.55,.68,2.1,0,.12],[2.4,2.05,.74,2.4,0,.1],[.8,2.35,.78,2.7,0,.08],[-1.2,2.4,.78,2.8,0,.08],[-3.2,2.25,.72,2.8,0,.07],[-5.0,1.95,.62,2.6,0,.05],[-6.3,1.6,.5,2.4,0,.03],[-6.9,1.45,.44,2.3,0,.02]],20,(i,k,dn)=>dn?GB:(i<=1?ED:(i%2?G1:G2)),DK);
+  // キャノピー（金色の一体型バブル）
+  SL([[3.1,.04,.04,2,0,.6],[3.9,.42,.36,2,0,.66],[5.2,.48,.42,2,0,.72],[6.2,.38,.3,2,0,.7],[6.9,.04,.04,2,0,.62]],14,(i,k,dn)=>dn?G1:(k%4===1?[1,.82,.45]:GL));
+  obox(m,[0,1.02,3.75],[1,0,0],norm([0,1,.6]),.8,.05,.3,ED); // キャノピー後端の枠
+  m.mir(sd=>{
+   // 斜めに切られた菱形インテーク（胴体の肩に開口）
+   obox(m,[1.62*sd,.08,3.55],norm([.6*sd,0,-1]),norm([0,1,.25]),1.05,.95,.06,DK);
+   prism(m,[[1.25*sd,.55,3.75],[2.05*sd,.55,3.3],[2.05*sd,-.4,3.3],[1.25*sd,-.4,3.75]],[0,0,-.25],G2); // インテークの縁
+   // 主翼：厚みのある菱形翼、胴体へ溶け込む付け根
+   prism(m,[[1.9*sd,.0,2.4],[6.6*sd,-.05,-2.4],[6.6*sd,-.05,-3.25],[2.2*sd,.0,-4.4]],[0,.2,0],G1,0,GB);
+   prism(m,[[2.0*sd,.18,1.8],[3.6*sd,.12,.2],[3.6*sd,.12,-3.6],[2.0*sd,.18,-4.2]],[0,.14,0],G2,0,GB); // 付け根のふくらみ
+   obox(m,[4.2*sd,.15,-.1],norm([4.7*sd,-.05,-4.8]),UP,6.6,.02,.08,ED); // 前縁フラップの分割線
+   obox(m,[4.4*sd,.15,-3.65],norm([4.4*sd,-.05,.85]),UP,4.4,.02,.08,ED); // 後縁の分割線
+   // 水平尾翼
+   prism(m,[[1.55*sd,-.05,-4.7],[4.6*sd,-.05,-6.5],[4.55*sd,-.05,-7.45],[1.5*sd,-.05,-7.15]],[0,.14,0],G2,0,GB);
+   // 外傾双尾翼（大きく、厚みあり）
+   const cx=1.35*sd,tx=2.55*sd;prism(m,[[cx,.55,-2.4],[cx,.55,-5.8],[tx,3.85,-6.6],[tx,3.85,-5.2]],[.16*Math.cos(.47),-.16*Math.sin(.47)*sd,0],G1);
+   obox(m,[(cx+tx)/2+.01*sd,2.25,-5.9],norm([(tx-cx),3.35,-.8]),[0,0,1],3.6,.04,.02,ED); // 方向舵の分割線
+   // 2次元推力偏向ノズル
+   m.box(.72*sd,.0,-7.15,1.05,.5,.6,[.22,.22,.24]);m.box(.72*sd,.0,-7.46,.85,.3,.04,DK);m.box(.72*sd,.27,-7.3,1.1,.06,.7,ED);m.box(.72*sd,-.27,-7.3,1.1,.06,.7,ED);
+   // 胴体側面のパネル・兵器倉の線
+   obox(m,[1.2*sd,-.5,0],[0,0,1],UP,5,.03,.02,ED);
+   m.box(6.6*sd,-.02,-2.8,.06,.06,.5,sd>0?[.2,1,.3]:[1,.2,.2],1);gear(1.7*sd,-.6,-1.6,1.5);});
+  m.box(0,.86,-.6,.9,.02,4.5,G2); // 背中のパネル
+  gear(0,-.55,5.0,1.5);}
+
  else if(kind==='tomcat'){ // F-14：超楕円断面のロフトで胴体・ナセルを滑らかに。角型インテーク→丸いノズル、パンケーキ胴体、ビーバーテイル、外傾双尾翼、可変翼（外翼は別メッシュ）
   const G1=[.43,.46,.51],G2=[.39,.42,.47],GB=[.56,.59,.63],RA=[.5,.52,.55],DK=[.12,.13,.15],MT=[.3,.27,.24],MT2=[.42,.36,.3],GL=[.14,.19,.26];
   const SL=(secs,n,cf,cap)=>{const P_=(sc,k)=>{const[z,w,h,pw,xo,yo]=sc,a=k/n*6.2832+Math.PI/n,c=Math.cos(a),s_=Math.sin(a),e=2/pw;return[xo+w*Math.sign(c)*Math.pow(Math.abs(c),e),yo+h*Math.sign(s_)*Math.pow(Math.abs(s_),e),z];};
@@ -3363,7 +3382,7 @@ function gachaCard(){const p5=SKINS.filter(s=>s.r===5);return '<div class="dkcar
  +'<div class="ch5">★5 ラインナップ</div><div class="gpu">'+p5.map(s=>'<div class="gp">'+skVis(s)+'<b>'+s.n+'</b><small>'+(s.d||'')+'</small></div>').join('')+'</div>'
  +'<div class="sub">被った場合はクレジットに変換：★3 '+SKR[3].dup+' ／ ★4 '+SKR[4].dup+' ／ ★5 '+SKR[5].dup+' CR。スキンは見た目のみで性能は変わりません'+(DBG?'　<b style="color:#ff3d6e">DEBUG：無料</b>':'')+'</div></div>';}
 function skinCard(){const own=SKINS.filter(s=>SKD.own[s.id]).length;let h='<div class="dkcard skc"><h3>👕 COLLECTION<small>'+own+' / '+SKINS.length+'</small></h3>';
- for(const k of['body','flame','boom']){const L=SKINS.filter(s=>s.k===k).sort((a,b)=>b.r-a.r);const BAN={id:'banshee',k:'body',r:5,ban:1},bo=duelWon(),bOn=k==='body'&&!skinBody()&&aceSkin();h+='<div class="sks"><div class="ch">'+skKind(k)+'</div><div class="skg'+(k==='body'?' big':'')+'"><button class="skb'+(!SKD.eq[k]&&!bOn?' on':'')+'" data-k="'+k+'" data-id=""><i class="sw" style="background:repeating-linear-gradient(45deg,#2a3040 0 6px,#1d2230 6px 12px)"></i><b>デフォルト</b></button>'
+ for(const k of['body','flame','boom']){const L=SKINS.filter(s=>s.k===k).sort((a,b)=>b.r-a.r);const BAN={id:'banshee',k:'body',r:5,ban:1},bo=duelWon(),bOn=k==='body'&&!skinBody()&&aceSkin();h+='<div class="sks"><div class="ch">'+skKind(k)+'</div><div class="skg'+(k==='body'?' big':'')+'"><button class="skb'+(!SKD.eq[k]&&!bOn?' on':'')+'" data-k="'+k+'" data-id=""><i class="sw" style="background:repeating-linear-gradient(45deg,#2a3040 0 6px,#1d2230 6px 12px)"></i><em>&nbsp;</em><b>デフォルト</b></button>'
   +(k==='body'?'<button class="skb ban'+(bo?'':' lk')+(bOn?' on':'')+'" data-k="body" data-id="banshee">'+(bo?skVis(BAN):'<i class="sw" style="background:#151821">🔒</i>')+'<em style="color:#ff4fa0">VS ACE</em><b>《BANSHEE》</b></button>':'')
   +L.map(s=>{const o=SKD.own[s.id]||DBG;return '<button class="skb r'+s.r+(o?'':' lk')+(SKD.eq[k]===s.id&&o?' on':'')+'" data-k="'+k+'" data-id="'+s.id+'">'+(o?skVis(s):'<i class="sw" style="background:#151821">?</i>')+'<em style="color:'+SKR[s.r].c+'">'+stars(s.r)+'</em><b>'+(o?s.n:'？？？')+'</b></button>';}).join('')+'</div></div>';}
  const b=skinBody();if(b&&b.se)h+='<div class="sub" style="color:#ffd23f">★5 専用サウンド：'+({prop:'レシプロエンジン・機銃',stealth:'静粛エンジン',spirit:'重低音のエンジン',t4:'軽やかなターボファン',tomcat:'太く荒々しいターボファン'})[b.se]+'</div>';
