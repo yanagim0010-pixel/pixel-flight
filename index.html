@@ -265,7 +265,7 @@ body.touch #hlpb{grid-column:1/-1}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v12.4</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v12.5</span></div>
 <div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><button id="kcb"></button><button id="apb"></button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="hlp" class="pk"><div class="pkb"><div class="pkh">HOW TO PLAY</div><div class="pks">操作方法</div>
@@ -2115,7 +2115,7 @@ function update(dt){upLights(dt);flaresTick(dt);if(P){P.flCd=Math.max(0,(P.flCd|
 function audioTick(){if(!AC)return;const t=AC.currentTime,st=(n,v,k=.06)=>n.setTargetAtTime(v,t,k);
  const sa=clamp((1-G.ts)/(1-CFG.slowScale),0,1);PF=1-.45*sa;st(SLF.frequency,20000-18800*Math.sqrt(sa),.08);
  const fly=G.state==='play'&&P&&P.alive,thr=fly?clamp(P.spd/200,0,1):0,ab=fly&&P.boosting?1:0,s=G.vs*G.vs*(3-2*G.vs),ck=fly?1-s:0,ti=fly?P.ti:0;
- const se=skinSE(),SEP=({tomcat:[1.25,1.3,1.1,.85],prop:[.45,.25,0,1],stealth:[.55,.55,.35,.8],spirit:[1.3,.3,.3,.6],phoenix:[1,1.25,2,1.35],t4:[.7,.35,1.4,1.15],raven:[1,1,1.7,1.5]})[se]||[1,1,1,1],mR=SEP[0],mA=SEP[1],mW=SEP[2],fW=SEP[3]; // ☆5スキンのエンジン音
+ const se=skinSE(),SEP=({delta:[1.05,1.1,1.2,1.05],paper:[.12,0,0,1],ufo:[.25,0,2.6,2.4],tomcat:[1.25,1.3,1.1,.85],prop:[.45,.25,0,1],stealth:[.55,.55,.35,.8],spirit:[1.3,.3,.3,.6],phoenix:[1,1.25,2,1.35],t4:[.7,.35,1.4,1.15],raven:[1,1,1.7,1.5]})[se]||[1,1,1,1],mR=SEP[0],mA=SEP[1],mW=SEP[2],fW=SEP[3]; // ☆5スキンのエンジン音
  st(EN.src.playbackRate,PF,.1);
  st(EN.rum.g.gain,(fly?.45+.35*thr+.3*ab:0)*mR);st(EN.rum.f.frequency,(70+70*thr)*PF);
  st(EN.roar.g.gain,(fly?.06+.22*thr+.15*ab:0)*mR);st(EN.roar.f.frequency,(300+800*thr)*PF);
@@ -2584,7 +2584,7 @@ function jetStart(){if(!on()||JE)return;const A=AC,t=A.currentTime,out=A.createG
  const lfo=A.createOscillator(),lg=A.createGain();lfo.type='square';lfo.frequency.value=23;lg.gain.value=.5;lfo.connect(lg);lg.connect(cm.gain);cm.gain.value=.55;lfo.start();
  out.gain.setTargetAtTime(1,t,.05);JE={out,wbp,wg,ws:[w1,w2,w3],hbp,hg,rlp,rg,sg,sub,cbp,cg,lfo,srcs:[w1.o,w2.o,w3.o,sub.o,ns1,ns2,ns3,lfo]};}
 function jetSet(o,tc){if(!JE)return;const A=AC,t=A.currentTime,T=(p,v)=>p.setTargetAtTime(v,t,tc||.4);
- if(o.rpm!=null){const se=skinSE(),f=se==='prop'?40+o.rpm*55:(150+o.rpm*1350)*(({tomcat:.85,phoenix:1.25,stealth:.85,spirit:.6,t4:1.1,raven:1.4})[se]||1);JE.ws[0].o.frequency.setTargetAtTime(f,t,tc||.6);JE.ws[1].o.frequency.setTargetAtTime(f*1.51,t,tc||.6);JE.ws[2].o.frequency.setTargetAtTime(f*2.97,t,tc||.6);T(JE.wbp.frequency,f*2.2);T(JE.hbp.frequency,600+o.rpm*2200);}
+ if(o.rpm!=null){const se=skinSE(),f=se==='prop'?40+o.rpm*55:(150+o.rpm*1350)*(({delta:1.05,paper:.5,ufo:2,tomcat:.85,phoenix:1.25,stealth:.85,spirit:.6,t4:1.1,raven:1.4})[se]||1);JE.ws[0].o.frequency.setTargetAtTime(f,t,tc||.6);JE.ws[1].o.frequency.setTargetAtTime(f*1.51,t,tc||.6);JE.ws[2].o.frequency.setTargetAtTime(f*2.97,t,tc||.6);T(JE.wbp.frequency,f*2.2);T(JE.hbp.frequency,600+o.rpm*2200);}
  if(o.whine!=null)T(JE.wg.gain,o.whine);if(o.hiss!=null)T(JE.hg.gain,o.hiss);if(o.roar!=null){T(JE.rg.gain,o.roar);T(JE.rlp.frequency,140+o.roar*1400);}if(o.sub!=null)T(JE.sg.gain,o.sub);
  if(o.crack!=null){T(JE.cg.gain,o.crack);JE.lfo.frequency.setTargetAtTime(18+o.crack*30,t,.3);}if(o.vol!=null)T(JE.out.gain,o.vol);}
 function jetStop(fade){if(!JE)return;const j=JE;JE=null;const t=AC.currentTime,f=fade||.4;j.out.gain.cancelScheduledValues(t);j.out.gain.setValueAtTime(j.out.gain.value,t);j.out.gain.linearRampToValueAtTime(0,t+f);setTimeout(()=>{j.srcs.forEach(n=>{try{n.stop();}catch(e){}});try{j.out.disconnect();}catch(e){}},f*1000+120);}
@@ -3086,7 +3086,7 @@ function renderHangar(){$('hgcr').innerHTML=(DBG?'<span style="color:#ff3d6e">DE
    +'<div class="cur">EQUIPPED ▸ '+(l?'Lv'+l+' '+u.lv[l-1]:'OFF')+'　/　OWNED ▸ Lv'+o+'/'+mx+'</div><div class="lvs">'+lv+'</div>'
    +'<p>'+(l?u.d[l-1]:'この装備は使わない（OFF）')+'</p>'+(!full?'<p class="nx">NEXT ▸ Lv'+(o+1)+' '+u.lv[o]+'：'+u.d[o]+'</p>':'')
    +(DBG?'':'<button class="dkbuy" data-u="'+u.id+'"'+(full||CR<c?' disabled':'')+'>'+(full?'MAX — 強化完了':CR<c?'Lv'+(o+1)+' 強化 — '+c+' CR（あと '+(c-CR)+' CR）':'Lv'+(o+1)+' へ強化 — '+c+' CR')+'</button>')
-   +(u.id==='frame'?'<div class="camo"><div class="ch">◆ 迷彩カラー／スキン <small>'+(DBG||o>=3?'迷彩は Lv3 特典'+(l===3?'':'（Lv3 装備中のみ選択可）'):'機体フレーム Lv3 で迷彩カラーも解放')+'</small></div><div class="cps">'+(DBG||o>=3?CAMO:[]).map((p,i)=>'<button class="cpb'+(i===camoSel()&&!aceSkin()&&l===3?' on':'')+(l===3?'':' dis')+'" data-c="'+i+'" title="'+p.n+'"><span style="background:linear-gradient(135deg,'+p.c.slice(0,3).map((c,j)=>'rgb('+c.map(v=>Math.min(255,v*255*(p.c[1][0]>.4?1:2.2)|0))+') '+(j*33)+'% '+((j+1)*33)+'%').join(',')+');border-bottom:4px solid rgb('+p.a.map(v=>v*255|0)+')"></span><i>'+p.n+'</i></button>').join('')+'<button class="cpb ace'+(aceSkin()?' on':'')+(duelWon()||DBG?'':' lk')+'" data-c="ace" title="BANSHEE"><span style="background:linear-gradient(135deg,#a1a8b3 0 33%,#7b828c 33% 66%,#555c66 66%);border-bottom:4px solid #ff4a4a"></span><i>'+(duelWon()||DBG?'BANSHEE':'🔒 BANSHEE')+'</i></button>'+'</div>'+(aceSkin()?'<div class="sub" style="color:#ff9a9a">★ エース機《BANSHEE》スキン装着中：機体強化の見た目に関わらず、戦ったエース機の姿で出撃します（性能は今の強化のまま）</div>':'')+'</div>':'')
+   +(u.id==='frame'?'<div class="sub" style="color:#ffd23f">◆ 迷彩カラー・スキンは「SKIN」タブ（ガチャ）に移りました</div>':'')
    +'<div class="sub">購入した段階までは、数字を押していつでも切り替えられます</div></div>';}
  else if(DK.sel==='gacha')h=gachaCard();else if(DK.sel==='skin')h=skinCard();
  else h='<div class="dkcard" style="border-left-color:#8cf">'+exRow().replace('class="row" style="border-top:2px solid #4af"','')+'</div>';
@@ -3136,7 +3136,11 @@ const SKINS=[
  {id:'b_sakura',r:5,k:'boom',n:'桜散華',bm:'sakura',d:'爆炎とともに桜の花びらが舞う'},
  {id:'b_void',r:5,k:'boom',n:'ブラックホール',bm:'void',d:'周りを吸い込んでから紫に弾ける'},
  // ☆5：フォルムから違う専用機体
- {id:'x_wraith',r:5,k:'body',n:'ステルス《WRAITH》',mesh:'stealth',se:'stealth',d:'菱形断面の第5世代ステルス戦闘機。静かなエンジン音'},
+ {id:'x_mirage',r:4,k:'body',n:'デルタ翼《MIRAGE》',mesh:'mirage',se:'delta',d:'大きな三角翼の単発機'},
+ {id:'x_flanker',r:4,k:'body',n:'双発制空機《FLANKER》',mesh:'flanker',se:'tomcat',d:'離れた双発エンジンの大型機。水色の迷彩'},
+ {id:'x_paper',r:4,k:'body',n:'紙飛行機《ORIGAMI》',mesh:'paper',se:'paper',d:'ノートを折った紙飛行機。風を切る音だけ'},
+ {id:'x_saucer',r:4,k:'body',n:'円盤《UFO》',mesh:'saucer',se:'ufo',d:'銀色の空飛ぶ円盤。不思議な電子音'},
+ {id:'x_wraith',r:4,k:'body',n:'ステルス《WRAITH》',mesh:'stealth',se:'stealth',d:'菱形断面の第5世代ステルス戦闘機。静かなエンジン音'},
  {id:'x_spirit',r:5,k:'body',n:'全翼機《SPECTER》',mesh:'spirit',se:'spirit',d:'B-2風の巨大な全翼ステルス。低く唸る重低音'},
  {id:'x_zero',r:5,k:'body',n:'零式艦上戦闘機',mesh:'zero',se:'prop',d:'濃緑の名機。プロペラ機の唸りと機銃音'},
  {id:'x_ki27',r:5,k:'body',n:'九七式戦闘機',mesh:'ki27',se:'prop',d:'灰白色（ベージュ）の陸軍機。固定脚と2枚プロペラ'},
@@ -3149,7 +3153,7 @@ let SKD=(()=>{try{const o=JSON.parse(STORE.get('pixsky_skin')||'null');if(o&&o.o
 const skSave=()=>STORE.set('pixsky_skin',JSON.stringify(SKD)),skById=id=>SKINS.find(s=>s.id===id),skEq=k=>{const id=SKD.eq[k],s=id&&skById(id);return s&&(SKD.own[id]||DBG)?s:null;};
 const skinBody=()=>SKOV?(SKOV.k==='body'?SKOV:null):skEq('body'),skinSE=()=>{const b=skinBody();return b&&b.se||'';},trailSk=()=>null,trailCol=()=>null,flameId=()=>{const f=skEq('flame');if(f)return f.fl;const b=skinBody();return b&&b.fl||'';};
 const gunRate=()=>({tomcat:.95,prop:.62,stealth:1.12,spirit:.85,phoenix:1.05,t4:1.08,raven:1.15})[skinSE()]||1,hasProp=()=>{const b=skinBody();return b&&!!PROPC[b.mesh];};
-const NOZ={tomcat:{x:1.72,z:-8.1,r:.4},stealth:{x:.62,z:-6.64,r:.34},raptor:{x:.72,z:-7.5,r:.34}}; // 専用機体ごとのノズル位置（無いものは炎なし）
+const NOZ={mirage:{x:0,z:-6.9,r:.5},flanker:{x:1.3,z:-7.8,r:.44},tomcat:{x:1.72,z:-8.1,r:.4},stealth:{x:.62,z:-6.64,r:.34},raptor:{x:.72,z:-7.5,r:.34}}; // 専用機体ごとのノズル位置（無いものは炎なし）
 // ---- ☆4 の装飾（dockJetM の座標系：機首+z、主翼上面 y≈.1）----
 function skinDeco(m,sk,C1,C2,C3,ac){const d=sk.deco,R=(a,b)=>a+hash2(a*31+b*7,b*13+5)*(b-a);
  if(d==='bolt')m.mir(sd=>{const z=[3.2,1.6,1.9,.2,.5,-1.6],y=[.5,.1,.45,-.05,.35,-.1];for(let i=0;i<z.length-1;i++)obox(m,[1.36*sd,(y[i]+y[i+1])/2,(z[i]+z[i+1])/2],norm([0,y[i+1]-y[i],z[i+1]-z[i]]),[1,0,0],Math.hypot(y[i+1]-y[i],z[i+1]-z[i])+.05,.16,.04,ac,.5);
@@ -3297,6 +3301,56 @@ function skinMeshM(kind,ng){const key='skm_'+kind+(ng?'_ng':'');if(MESH[key])ret
   gear(0,-.75,6.4,1.5);m.box(0,-.25,9.0,.04,.04,1.0,[.5,.5,.52]); // ピトー管
   for(let k=0;k<5;k++)m.box(0,.66,-1.2-k*1.1,2.2,.01,.03,G2); }
 
+ else if(kind==='mirage'||kind==='flanker'){const SL=(secs,n,cf,cap)=>{const P_=(sc,k)=>{const[z,w,h,pw,xo,yo]=sc,a=k/n*6.2832+Math.PI/n,c=Math.cos(a),s_=Math.sin(a),e=2/pw;return[xo+w*Math.sign(c)*Math.pow(Math.abs(c),e),yo+h*Math.sign(s_)*Math.pow(Math.abs(s_),e),z];};
+   for(let i=0;i<secs.length-1;i++){const A=secs[i],B=secs[i+1],ctr=[(A[4]+B[4])/2,(A[5]+B[5])/2,(A[0]+B[0])/2];for(let k=0;k<n;k++){const a=k/n*6.2832+Math.PI/n,dn=Math.sin(a)<-.2;qOut(m,P_(A,k),P_(A,k+1),P_(B,k+1),P_(B,k),ctr,cf(i,k,dn));}}
+   if(cap){const L=secs[secs.length-1],c=[L[4],L[5],L[0]];for(let k=0;k<n;k++)tOut(m,c,P_(L,k),P_(L,k+1),[L[4],L[5],L[0]+5],cap);}};
+  const DK=[.06,.06,.07],GL=[.18,.26,.36],NZ=[.28,.26,.24];
+  if(kind==='mirage'){ // デルタ翼の単発機：大きな三角翼、背の高い1枚尾翼、半円錐インテーク
+   const C1=[.62,.66,.7],C2=[.52,.56,.61],CB=[.74,.77,.8],RD=[.85,.12,.15];
+   SL([[8.8,.02,.02,2,0,0],[7.8,.3,.3,2,0,0],[6.2,.56,.6,2,0,.05],[4.2,.74,.8,2.2,0,.1],[1.5,.86,.86,2.4,0,.08],[-2,.84,.82,2.4,0,.05],[-5,.72,.72,2.2,0,.02],[-6.2,.64,.64,2,0,0]],14,(i,k,dn)=>dn?CB:(i===0?[.3,.32,.35]:(i%2?C1:C2)));
+   SL([[-6.2,.64,.64,2,0,0],[-6.6,.6,.6,2,0,0],[-6.9,.55,.55,2,0,0]],14,()=>NZ,DK);
+   SL([[2.4,.04,.04,2,0,.7],[3.2,.38,.36,2,0,.76],[4.6,.4,.36,2,0,.78],[5.4,.03,.03,2,0,.66]],12,(i,k,dn)=>dn?C1:(k%3?GL:[.32,.42,.55]));
+   m.mir(sd=>{SL([[2.6,.02,.3,2,.95*sd,-.05],[1.8,.42,.48,2,1.0*sd,-.05],[-.6,.45,.5,2,.92*sd,-.05],[-2,.2,.3,2,.85*sd,-.05]],10,(i,k,dn)=>dn?CB:C2); // 半円錐インテーク
+    m.box(1.0*sd,-.05,1.85,.6,.7,.04,DK);
+    prism(m,[[.7*sd,-.1,1.8],[6.2*sd,-.15,-4.6],[6.0*sd,-.15,-5.25],[.7*sd,-.1,-5.35]],[0,.18,0],C1,0,CB); // 三角翼
+    obox(m,[3.4*sd,.09,-4.9],[1,0,0],UP,5.2,.02,.6,C2); // 後縁のエレボン
+    m.box(6.1*sd,-.05,-4.9,.08,.06,.5,sd>0?[.2,1,.3]:[1,.2,.2],1);
+    for(let k=0;k<3;k++)obox(m,[(1.8+k*1.3)*sd,.1,(.6-k*1.45)],norm([sd*1,0,-1.12]),UP,1.2,.02,.06,C2);
+    gear(1.6*sd,-.4,-2.2,1.5);});
+   prism(m,[[0,.75,-1.6],[0,3.9,-5.0],[0,4.0,-5.9],[0,.6,-6.1]],[.14,0,0],C1);m.box(.07,3.3,-5.4,.16,.5,.5,RD); // 尾翼と赤いマーク
+   gear(0,-.5,5,1.5);}
+  else{ // 双発の大型制空戦闘機：離れた2基のエンジン、長いテールコーン、LERX、垂直尾翼2枚。水色系のスプリッター迷彩
+   const B1=[.56,.67,.79],B2=[.4,.52,.68],B3=[.74,.8,.86],NW=[.85,.87,.88],cam=(i,k)=>{const h=hash2(i*7+k*3,77);return h<.35?B2:h<.7?B1:B3;};
+   SL([[9.6,.02,.02,2,0,.1],[8.6,.32,.3,2,0,.12],[7.2,.6,.62,2,0,.16],[5.6,.8,.82,2.2,0,.2],[4.0,.98,.86,2.6,0,.2],[2.0,1.35,.68,3.4,0,.14],[-1,1.7,.5,4.2,0,.08],[-4,1.5,.42,4,0,.06],[-6.5,.7,.32,3,0,.04],[-8.6,.24,.2,2,0,.02]],16,(i,k,dn)=>i<=1?NW:dn?B3:cam(i,k));
+   SL([[3.4,.04,.04,2,0,.9],[4.2,.42,.4,2,0,.98],[6.0,.44,.42,2,0,1.0],[6.8,.04,.04,2,0,.9]],12,(i,k,dn)=>dn?B1:(k%3?GL:[.32,.42,.55]));
+   for(const sd of[-1,1]){const xs=1.3*sd;
+    SL([[2.9,.55,.62,7,xs,-.5],[.5,.6,.64,5,xs,-.48],[-3.5,.6,.6,3,xs,-.44],[-6.4,.54,.54,2.2,xs,-.42],[-6.9,.52,.52,2,xs,-.42]],14,(i,k,dn)=>dn?B3:cam(i+3,k+sd));
+    SL([[-6.9,.52,.52,2,xs,-.42],[-7.4,.49,.49,2,xs,-.42],[-7.8,.45,.45,2,xs,-.42]],14,(i,k)=>k%2?NZ:[.38,.33,.28],DK);
+    m.box(xs,-.55,2.95,1.0,1.0,.05,DK); // 吸気口
+    prism(m,[[.7*sd,.15,5.0],[2.2*sd,.12,1.4],[6.4*sd,.04,-2.7],[6.4*sd,.04,-3.5],[2.4*sd,.1,-3.6]],[0,.15,0],B1,0,B3); // LERX＋主翼
+    m.box(6.5*sd,.0,-2.6,.12,.12,2.4,[.8,.8,.82]);m.box(6.5*sd,.0,-3.8,.1,.1,.3,sd>0?[.2,1,.3]:[1,.2,.2],1); // 翼端ランチャー
+    prism(m,[[1.6*sd,-.35,-5.4],[4.6*sd,-.35,-7.0],[4.5*sd,-.35,-7.8],[1.6*sd,-.35,-7.6]],[0,.12,0],B2,0,B3);
+    prism(m,[[(1.55)*sd,.2,-3.4],[(1.55)*sd,.2,-6.2],[(1.65)*sd,3.6,-7.2],[(1.65)*sd,3.6,-6.1]],[.12*sd,0,0],B1); // 垂直尾翼
+    prism(m,[[xs*1.25,-.9,-4.6],[xs*1.25,-.9,-5.8],[xs*1.3,-1.6,-6.1],[xs*1.3,-1.6,-5.4]],[.07,0,0],B2);
+    gear(xs,-1.0,-1.6,1.3);}
+   gear(0,-.6,6.2,1.6);}}
+ else if(kind==='paper'){ // 紙飛行機：折り目のついた白い紙。翼はわずかに上反角、胴（キール）は下へ折れる
+  const W1=[.96,.96,.94],W2=[.88,.88,.86],LN=[.7,.72,.78];
+  m.mir(sd=>{m.t([0,0,8],[4.8*sd,.7,-5.5],[0,.05,-5.5],W1);m.t([0,-.01,8],[0,0,-5.5],[4.8*sd,.69,-5.5],W2); // 翼（上下面）
+   m.t([0,0,8],[1.4*sd,.2,-5.5],[0,0,-5.5],W2); // 内側の折り返し
+   m.t([0,0,8],[0,-1.5,-5.5],[0,0,-5.5],sd>0?W2:W1); // キール
+   obox(m,[1.6*sd,.25,.5],norm([4.8*sd,.7,-13.5]),UP,12,.01,.04,LN);obox(m,[2.6*sd,.4,-1.5],norm([4.8*sd,.7,-13.5]),UP,8,.01,.03,LN); // 罫線
+   for(let k=0;k<4;k++)obox(m,[(1.2+k*.9)*sd,.18+k*.13,-2.2-k*.7],[1,0,0],UP,1.4,.01,.03,[.55,.65,.9]);});
+  obox(m,[0,.02,1.2],[0,0,1],UP,13.5,.02,.05,[.75,.75,.73]);} // 中央の折り目
+ else if(kind==='saucer'){ // 空飛ぶ円盤：銀の円盤、ガラスのドーム、回転灯のような縁のライト、底面の青い光輪
+  const SV=[.72,.74,.78],SV2=[.55,.57,.62],DKs=[.25,.26,.3],GLs=[.45,.75,.9],seg=28;
+  const rev=(prof,col,em)=>{for(let i=0;i<prof.length-1;i++){const[r0,y0]=prof[i],[r1,y1]=prof[i+1];for(let k=0;k<seg;k++){const a=k/seg*6.2832,b=(k+1)/seg*6.2832,P_=(r,y,t)=>[Math.cos(t)*r,y,Math.sin(t)*r];qOut(m,P_(r0,y0,a),P_(r0,y0,b),P_(r1,y1,b),P_(r1,y1,a),[0,(y0+y1)/2,0],typeof col==='function'?col(i,k):col,em||0);}}};
+  rev([[.01,.55],[2.2,.5],[4.4,.25],[5.6,0]],(i,k)=>k%4===0?SV2:SV); // 上面
+  rev([[5.6,0],[5.3,-.35],[3.6,-.6],[1.6,-.7],[.01,-.72]],(i,k)=>i===2?[.3,.55,1]:SV2,0); // 下面
+  rev([[3.0,-.62],[2.6,-.64]],[.4,.75,1],1); // 底面の光輪
+  rev([[.01,1.95],[.9,1.8],[1.5,1.4],[1.85,.9],[1.95,.5]],(i,k)=>k%7===0?[.7,.9,1]:GLs,.25); // ドーム
+  for(let k=0;k<12;k++){const a=k/12*6.2832;m.box(Math.cos(a)*5.45,.02,Math.sin(a)*5.45,.4,.22,.4,[[1,.3,.3],[.3,1,.4],[1,.9,.3],[.4,.7,1]][k%4],1);} // 縁のライト
+  for(let k=0;k<3;k++){const a=k/3*6.2832+.5;m.box(Math.cos(a)*2.2,-.95,Math.sin(a)*2.2,.3,.5,.3,DKs);m.box(Math.cos(a)*2.4,-1.2,Math.sin(a)*2.4,.6,.08,.6,DKs);}} // 着陸脚
  else if(kind==='biplane'){ // 真っ赤な複葉機：上下2枚の主翼と支柱・張り線、星型エンジン、固定脚、ラウンデル
   const RD=[.8,.12,.1],RD2=[.62,.08,.07],BK=[.07,.07,.07],SV=[.72,.72,.74],WH=[.95,.95,.95],BL=[.12,.2,.6];
   loft(m,[[-5.3,.12,.28,.5],[-4.2,.38,.55,.32],[-1.8,.62,.78,.12],[.8,.74,.84,0],[2.6,.78,.84,0],[3.0,.86,.86,0],[3.75,.82,.82,0],[3.85,.4,.4,0]],8,RD,(i,k)=>i>=5?SV:(k>=5?RD2:RD)); // 胴体と銀色のカウル
@@ -3390,7 +3444,7 @@ function skinCard(){const own=SKINS.filter(s=>SKD.own[s.id]).length;let h='<div 
  for(const k of['body','flame','boom']){const L=SKINS.filter(s=>s.k===k).sort((a,b)=>b.r-a.r);const BAN={id:'banshee',k:'body',r:5,ban:1},bo=duelWon(),bOn=k==='body'&&!skinBody()&&aceSkin();h+='<div class="sks"><div class="ch">'+skKind(k)+'</div><div class="skg'+(k==='body'?' big':'')+'"><button class="skb'+(!SKD.eq[k]&&!bOn?' on':'')+'" data-k="'+k+'" data-id=""><i class="sw" style="background:repeating-linear-gradient(45deg,#2a3040 0 6px,#1d2230 6px 12px)"></i><em>&nbsp;</em><b>デフォルト</b></button>'
   +(k==='body'?'<button class="skb ban'+(bo?'':' lk')+(bOn?' on':'')+'" data-k="body" data-id="banshee">'+(bo?skVis(BAN):'<i class="sw" style="background:#151821">🔒</i>')+'<em style="color:#ff4fa0">VS ACE</em><b>《BANSHEE》</b></button>':'')
   +L.map(s=>{const o=SKD.own[s.id]||DBG;return '<button class="skb r'+s.r+(o?'':' lk')+(SKD.eq[k]===s.id&&o?' on':'')+'" data-k="'+k+'" data-id="'+s.id+'">'+(o?skVis(s):'<i class="sw" style="background:#151821">?</i>')+'<em style="color:'+SKR[s.r].c+'">'+stars(s.r)+'</em><b>'+(o?s.n:'？？？')+'</b></button>';}).join('')+'</div></div>';}
- const b=skinBody();if(b&&b.se)h+='<div class="sub" style="color:#ffd23f">★5 専用サウンド：'+({prop:'レシプロエンジン・機銃',stealth:'静粛エンジン',spirit:'重低音のエンジン',t4:'軽やかなターボファン',tomcat:'太く荒々しいターボファン'})[b.se]+'</div>';
+ const b=skinBody();if(b&&b.se)h+='<div class="sub" style="color:#ffd23f">★5 専用サウンド：'+({delta:'甲高いターボジェット',paper:'風切り音のみ',ufo:'不思議な電子音',prop:'レシプロエンジン・機銃',stealth:'静粛エンジン',spirit:'重低音のエンジン',t4:'軽やかなターボファン',tomcat:'太く荒々しいターボファン'})[b.se]+'</div>';
  return h+'<div class="sub">機体スキンは迷彩・BANSHEE スキンより優先して表示されます。もう一度押すか「デフォルト」で外せます</div></div>';}
 function skinBind(){$('hgl').querySelectorAll('.gbtn').forEach(b=>b.onclick=()=>{initAudio();gPull(+b.dataset.n);});
  $('hgl').querySelectorAll('.skb').forEach(b=>b.onclick=()=>{const k=b.dataset.k,id=b.dataset.id;if(id==='banshee'){if(!duelWon()){tone(220,.08,'square',.05);askBox('LOCKED','<div class="nm">🔒 《BANSHEE》</div><div class="ds" style="text-align:center">ミッション <b>VS ACE</b> で敵エース《BANSHEE》に勝つと解放されます。</div>','OK',()=>{});$('dkcNo').style.display='none';return;}
@@ -3410,7 +3464,9 @@ const DJM=[];
 const CAMO=[{n:'オブシディアン',a:[.7,.2,1],c:[[.17,.17,.2],[.07,.07,.085],[.025,.025,.03],[.2,.2,.23]]},{n:'ミッドナイト',a:[.2,.75,1],c:[[.12,.16,.3],[.05,.07,.14],[.02,.025,.06],[.15,.18,.3]]},
  {n:'ウッドランド',a:[.55,1,.3],c:[[.16,.21,.13],[.07,.09,.055],[.025,.03,.02],[.19,.22,.16]]},{n:'デザート',a:[1,.6,.15],c:[[.3,.23,.14],[.13,.1,.06],[.045,.035,.025],[.3,.26,.19]]},
  {n:'ブラッドムーン',a:[1,.15,.2],c:[[.3,.07,.09],[.12,.03,.04],[.04,.01,.015],[.26,.1,.12]]},{n:'ファントム',a:[1,.3,.85],c:[[.22,.14,.3],[.09,.055,.13],[.03,.02,.05],[.24,.17,.3]]},{n:'アークティック',a:[.15,.5,1],c:[[.88,.89,.92],[.68,.7,.74],[.46,.48,.53],[.92,.93,.95]]}];
-const duelWon=()=>STORE.get('pixsky_duel1')==='1',aceSkin=()=>STORE.get('pixsky_camo')==='ace'&&duelWon(),camoSel=()=>aceSkin()?0:clamp(+(STORE.get('pixsky_camo')||0)|0,0,CAMO.length-1),camoKey=()=>{const b=skinBody();return b?'sk_'+b.id:aceSkin()?'ace':camoSel();}; // VS ACE勝利でエース機《BANSHEE》スキンが解放
+SKINS.splice(6,0,...CAMO.map((p,i)=>({id:'c_'+i,r:3,k:'body',n:p.n,c:p.c,a:p.a}))); // 旧・迷彩カラーは★3スキンに統合
+(()=>{try{if(!SKD.cmig){SKD.cmig=1;const up=JSON.parse(STORE.get('pixsky_own')||'{}');if((up.frame||0)>=3){CAMO.forEach((p,i)=>SKD.own['c_'+i]=SKD.own['c_'+i]||1);const c=STORE.get('pixsky_camo');if(c&&c!=='ace'&&+c>0&&!SKD.eq.body)SKD.eq.body='c_'+(+c);}STORE.set('pixsky_skin',JSON.stringify(SKD));}}catch(e){}})(); // 迷彩を解放済みだった人には★3迷彩スキンを付与
+const duelWon=()=>STORE.get('pixsky_duel1')==='1',aceSkin=()=>STORE.get('pixsky_camo')==='ace'&&duelWon(),camoSel=()=>0,camoKey=()=>{const b=skinBody();return b?'sk_'+b.id:aceSkin()?'ace':camoSel();}; // VS ACE勝利でエース機《BANSHEE》スキンが解放
 function dockJetM(lv,bl,ng){const SK=skinBody();if(SK&&SK.mesh)return skinMeshM(SK.mesh,ng);if(!SK&&aceSkin())return aceJetM(!ng);bl=bl||0;const P0=[[[.8,.82,.86],[.24,.27,.33],[.3,.85,1],[.4,.9,1]],...PJC.slice(1)][lv],P_=SK?[SK.c[1],mul(SK.c[2],.8),SK.a,SK.a.map(v=>Math.min(1,v+.15))]:lv===3?[P0[0],P0[1],CAMO[camoSel()].a,CAMO[camoSel()].a.map(v=>Math.min(1,v+.15))]:P0,[bd,dk,ac,gl]=P_,m=new MB(),gl2=[.18,.4,.55],gray=[.32,.33,.36],blk=[.08,.08,.09];
  const F=[[-6,.86,.68,0],[-5.2,1.12,.84,0],[-3.2,1.32,.94,.05],[-1,1.3,.98,.1],[1,1.06,.95,.13],[3,.82,.82,.1],[5,.58,.58,.04],[6.8,.36,.38,-.02],[8.3,.17,.19,-.06],[9.5,.02,.02,-.08]];
  // 迷彩：ベースカラーから明・中・暗の3トーンのスプリッター迷彩（腹側は明るめ）
