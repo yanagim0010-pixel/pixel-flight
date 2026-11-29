@@ -267,7 +267,7 @@ body.touch #hlpb{grid-column:1/-1}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v13.3</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v13.4</span></div>
 <div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><button id="kcb"></button><button id="apb"></button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="hlp" class="pk"><div class="pkb"><div class="pkh">HOW TO PLAY</div><div class="pks">操作方法</div>
@@ -461,7 +461,7 @@ function bxBuild(){BXG=new Map();for(const b of BOXES)for(let x=Math.floor((b[0]
 function boxHit(p,pad){const L=BXG.get(Math.floor(p[0]/BXC)*4096+Math.floor(p[2]/BXC));if(!L)return false;for(const b of L)if(p[0]>b[0]-pad&&p[0]<b[3]+pad&&p[1]>b[1]-pad&&p[1]<b[4]+pad&&p[2]>b[2]-pad&&p[2]<b[5]+pad)return true;return false;}
 const RW=2040,RCEIL=1500,POOL={c:[-1050,950],r:720},ROOM={fan:{p:[-1600,960,-1600],d0:norm([1,0,1]),a:0,bl:0,d:norm([1,0,1])},FM:null,FB:null};
 function roomHM(){const H=new Float32Array(HM.length);for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const x=i*CS-HALF,z=j*CS-HALF,dp=Math.hypot(x-POOL.c[0],z-POOL.c[1]);H[j*(N+1)+i]=dp<POOL.r-20?-14:2;}return H;}
-const areaR=p=>CURMAP==='room'?Math.max(Math.abs(p[0]),Math.abs(p[2]))*1.41:Math.hypot(p[0],p[2]); // 部屋は四角い壁なので早めに自動操縦
+const areaR=p=>CURMAP==='ocean'?Math.hypot(p[0],p[2])*HALF/3800:CURMAP==='room'?Math.max(Math.abs(p[0]),Math.abs(p[2]))*1.41:Math.hypot(p[0],p[2]); // 部屋は四角い壁なので早めに自動操縦
 function windAt(p){if(CURMAP!=='room')return null;const F=ROOM.fan,v=sub(p,F.p),al=dot(v,F.d);if(al<0||al>2300)return null;const rad=len(sub(v,mul(F.d,al))),R=260+al*.22;if(rad>R)return null;
  return mul(F.d,190*(1-al/2300)*(1-(rad/R)*(rad/R)));}
 function roomMesh(){const m=new MB(),R=(a,b)=>a+Math.random()*(b-a),vt=(i,j)=>[i*CS-HALF,HM[j*(N+1)+i],j*CS-HALF];BOXES=[];
@@ -2566,17 +2566,17 @@ void main(){vec2 p=vW.xz;vec3 V=uCam-vW;float d=length(V);V/=d;float fd=clamp(1.
  ph=dot(p,vec2(.95,-.31))*.057+uT*1.9;H+=.6*sin(ph);g+=vec2(.95,-.31)*(.6*.057*cos(ph));
  ph=dot(p,vec2(-.7,-.71))*.093+uT*2.6;H+=.35*sin(ph);g+=vec2(-.7,-.71)*(.35*.093*cos(ph));
  g*=4.;
- vec2 q=p*.11+vec2(uT*.35,uT*.21);float n0=n2(q),nx=n2(q+vec2(.5,0.)),nz=n2(q+vec2(0.,.5));g+=vec2(nx-n0,nz-n0)*(1.5*fd);
- vec2 q2=p*.34-vec2(uT*.52,uT*.7);float m0=n2(q2),mx=n2(q2+vec2(.5,0.)),mz=n2(q2+vec2(0.,.5));g+=vec2(mx-m0,mz-m0)*(1.*fd*fd);
+ vec2 q=p*.11+vec2(uT*.35,uT*.21);float n0=n2(q),nx=n2(q+vec2(.5,0.)),nz=n2(q+vec2(0.,.5));g+=vec2(nx-n0,nz-n0)*(.9*fd);
+ vec2 q2=p*.34-vec2(uT*.52,uT*.7);float m0=n2(q2),mx=n2(q2+vec2(.5,0.)),mz=n2(q2+vec2(0.,.5));g+=vec2(mx-m0,mz-m0)*(.45*fd*fd);
  vec3 N=normalize(vec3(-g.x,1.,-g.y));float nv=max(dot(N,V),0.);float fr=.03+.97*pow(1.-nv,5.);
  vec3 col=mix(vec3(.015,.13,.27),vec3(.04,.29,.45),clamp(.5+H*.11,0.,1.));
  col+=vec3(.02,.13,.12)*clamp(H*.22,0.,1.)*max(dot(normalize(uL*vec3(1.,.2,1.)),-V),0.);
  float sh=0.,fo=0.;for(int i=0;i<3;i++){float di=length(p-uIs[i].xy)-uIs[i].z;sh=max(sh,clamp(1.-di/150.,0.,1.));fo=max(fo,clamp(1.-abs(di-4.-2.*sin(uT*1.4+p.x*.05))/9.,0.,1.));}
  col=mix(col,vec3(.12,.55,.56),sh*sh*.85);
- vec3 R=reflect(-V,N);vec3 sky=mix(uFog,vec3(.3,.52,.86),pow(clamp(R.y,0.,1.),.55));col=mix(col,sky,fr*.92);
- float rl=max(dot(R,uL),0.);col+=vec3(1.,.95,.82)*(pow(rl,260.)*3.2+pow(rl,28.)*.22);
- float wc=smoothstep(.6,.8,n2(p*.05+vec2(uT*.06,0.))*.55+n2(p*.19+uT*.1)*.45)*smoothstep(1.6,3.6,H);
- col=mix(col,vec3(.92,.96,1.),clamp(wc*.75*fd+fo*.85,0.,1.));
+ vec3 R=reflect(-V,N);vec3 sky=mix(uFog*vec3(.72,.8,.88),vec3(.2,.4,.7),pow(clamp(R.y,0.,1.),.55));col=mix(col,sky,fr*.5);
+ float rl=max(dot(R,uL),0.);col+=vec3(1.,.95,.82)*(pow(rl,300.)*1.1+pow(rl,40.)*.08);
+ float wc=smoothstep(.7,.86,n2(p*.05+vec2(uT*.06,0.))*.55+n2(p*.19+uT*.1)*.45)*smoothstep(2.4,3.9,H);
+ col=mix(col,vec3(.75,.84,.9),clamp(wc*.35*fd+fo*.6,0.,1.));
  col=mix(col,uFog,clamp(1.-exp(-d*d*uFD),0.,1.));
  float t=b2(gl_FragCoord.xy*.5)*.25+b2(gl_FragCoord.xy);col=floor(col*22.+t)/22.;gl_FragColor=vec4(col,1.);}`;
 let WPR=null,WB=null,WN=0;const WU={};
@@ -2637,11 +2637,11 @@ const CAT=[[0,9.6,44],[0,12.9,32],[0,12.9,-40],[0,9.4,-52]],DDT=[[0,7.2,32],[0,9
 // 艦種データ：sz=[船尾z,艦首z,水線の半幅]、hz..=当たり判定、spd=最大速度、aa=機銃間隔、flak=炸裂弾間隔、main=主砲
 const NVK={
  cv:{n:'空母',hp:240,sz:[-88,104,20],hz:8,hsp:20,hn:4,hr:18,hy:8,rad:52,sc:3000,spd:15,turn:.08,aa:.9,flak:0,main:null,fl:[22,50,-12]},
- bb:{n:'戦艦',hp:270,sz:[-112,121,12],hz:4,hsp:21,hn:5,hr:13,hy:6,rad:56,sc:4000,spd:14,turn:.07,aa:.32,flak:4.4,main:{cd:9,dmg:10},fl:[0,47.6,18]},
- ca:{n:'重巡',hp:150,sz:[-68,77,8.6],hz:4,hsp:15,hn:4,hr:9.5,hy:5,rad:38,sc:2000,spd:16,turn:.1,aa:.34,flak:5.2,main:{cd:6.5,dmg:5},fl:[0,36.4,18.5]},
- dd:{n:'駆逐艦',hp:80,sz:[-44,48,5.4],hz:2,hsp:11,hn:4,hr:6.5,hy:4,rad:26,sc:1000,spd:19,turn:.15,aa:.38,flak:6.8,main:{cd:4.6,dmg:3.2},fl:[0,22,19.5]}};
-const NVSLOT={a:[[0,0,'cv'],[0,250,'bb'],[-230,70,'ca'],[230,70,'ca'],[-300,230,'dd'],[300,230,'dd'],[-250,-230,'dd'],[250,-230,'dd']],
- e:[[-130,0,'cv'],[130,0,'cv'],[-170,300,'bb'],[170,300,'bb'],[-370,80,'ca'],[370,80,'ca'],[-310,-260,'ca'],[310,-260,'ca'],[-500,270,'dd'],[500,270,'dd'],[-520,-110,'dd'],[520,-110,'dd'],[-190,-430,'dd'],[190,-430,'dd']]};
+ bb:{n:'戦艦',hp:270,sz:[-112,121,12],hz:4,hsp:21,hn:5,hr:13,hy:6,rad:56,sc:4000,spd:14,turn:.07,aa:.36,flak:6.2,main:{cd:9,dmg:10},fl:[0,47.6,18]},
+ ca:{n:'重巡',hp:150,sz:[-68,77,8.6],hz:4,hsp:15,hn:4,hr:9.5,hy:5,rad:38,sc:2000,spd:16,turn:.1,aa:.4,flak:7.4,main:{cd:6.5,dmg:5},fl:[0,36.4,18.5]},
+ dd:{n:'駆逐艦',hp:80,sz:[-44,48,5.4],hz:2,hsp:11,hn:4,hr:6.5,hy:4,rad:26,sc:1000,spd:19,turn:.15,aa:.45,flak:9.5,main:{cd:4.6,dmg:3.2},fl:[0,22,19.5]}};
+const NVSLOT={a:[[0,0,'cv'],[0,560,'bb'],[-330,230,'ca'],[330,-260,'ca'],[0,1050,'dd'],[430,600,'dd'],[-430,-520,'dd'],[0,-820,'dd']],
+ e:[[-170,0,'cv'],[170,-420,'cv'],[0,620,'bb'],[0,-1000,'bb'],[-430,320,'ca'],[430,300,'ca'],[-430,-700,'ca'],[430,-720,'ca'],[0,1120,'dd'],[-560,820,'dd'],[560,800,'dd'],[-620,-280,'dd'],[620,-300,'dd'],[0,-1420,'dd']]};
 const NVSTM=[1,.8,.55,.3],NVSTN=['健在','小破','中破','大破'],NVSTC=['#6f6','#ef6','#fa4','#f44'];
 const NVP=[{k:'zero',id:'x_zero',n:'零式艦上戦闘機',s:'日本艦隊 ― 敵はP-51'},{k:'ki27',id:'x_ki27',n:'九七式戦闘機',s:'日本艦隊 ― 敵はP-51'},{k:'mustang',id:'x_mustang',n:'P-51 マスタング',s:'米艦隊 ― 敵は零戦・九七式'}];
 const nvOwn=id=>!!(SKD.own[id]||DBG),navOpen=()=>NVP.some(p=>nvOwn(p.id));
@@ -2653,7 +2653,7 @@ const nvLoc=(s,o)=>add(add(add(s.p,mul(s.r,o[0])),mul(s.u,o[1])),mul(s.f,o[2]));
 function nvHS(e){const K=NVK[e.k],o=[[add(madd(e.p,e.f,K.hz),[0,K.hy,0]),K.hr+2]];for(let k=1;k<=K.hn;k++)for(const sg of[1,-1])o.push([add(madd(e.p,e.f,K.hz+sg*k*K.hsp),[0,K.hy,0]),K.hr*(k===K.hn?.8:1)]);if(e.k!=='cv')o.push([add(madd(e.p,e.f,K.hz+10),[0,K.hy+12,0]),K.hr*.8]);return o;}
 const nvAlive=t=>!!t&&(t===P?P.alive:!t.dead),nvKind=(team,i)=>{const us=(NAV.side==='us')===(team==='a');return us?'mustang':(i%2?'ki27':'zero');};
 function nvSegD2(p,a,b){const ab=[b[0]-a[0],b[2]-a[2]],L=ab[0]*ab[0]+ab[1]*ab[1]||1,t=clamp(((p[0]-a[0])*ab[0]+(p[2]-a[2])*ab[1])/L,0,1),dx=p[0]-a[0]-ab[0]*t,dz=p[2]-a[2]-ab[1]*t;return dx*dx+dz*dz;}
-function nvSlot(F,x,z){const sd=[F.h[2],0,-F.h[0]];return[F.c[0]+sd[0]*x+F.h[0]*z,0,F.c[2]+sd[2]*x+F.h[2]*z];}
+function nvSlot(F,x,z){const sd=[F.h[2],0,-F.h[0]],k=F.sc||1;x*=k;z*=k;return[F.c[0]+sd[0]*x+F.h[0]*z,0,F.c[2]+sd[2]*x+F.h[2]*z];}
 function nvMkShip(team,k,sx,sz){const K=NVK[k],s={type:'nship',nv:1,team,k,sx,sz,p:[0,0,0],f:[0,0,1],bank:0,hp:K.hp,max:K.hp,st:0,slow:1,spd:10,flash:0,rad:K.rad,sc:K.sc,
   mcd:rnd(2,K.main?K.main.cd:5),aacd:rnd(0,1),flcd:rnd(1,4),tgt:null,tgtT:0,ph:rnd(0,6.28),ta:null,cd:99,passive:1};const TR=nvTur(k);if(TR)s.ta=TR[2].map(()=>[0,0,1]);ebasis(s);return s;}
 function nvTeleport(team){const F=NAV.F[team];for(const s of NAV.S){if(s.team!==team||s.dead)continue;s.p=nvSlot(F,s.sx,s.sz);s.f=F.h.slice();s.spd=F.spd;ebasis(s);const TR=nvTur(s.k);if(TR)s.ta=TR[2].map(sg=>mul(s.f,sg));}}
@@ -2662,12 +2662,14 @@ function nvReform(team){const slots=NVSLOT[team].filter(q=>q[2]!=='cv'),es=NAV.S
  for(const q of slots){let best=null,bd=1e18;for(const s of es){if(used.has(s))continue;const d=(s.sx-q[0])**2+(s.sz-q[1])**2+(s.k===q[2]?0:9e4);if(d<bd){bd=d;best=s;}}if(!best)break;used.add(best);best.sx=q[0];best.sz=q[1];}}
 // ---- 艦隊の移動 ----
 function nvFleetMove(F,dt){if(F.mode==='circ'){const th=Math.atan2(F.c[2],F.c[0]),tg=[-Math.sin(th),0,Math.cos(th)],r=Math.hypot(F.c[0],F.c[2]),er=clamp((r-F.R)/150,-1,1);F.h=norm([tg[0]-Math.cos(th)*er,0,tg[2]-Math.sin(th)*er]);}
- else{const r=Math.hypot(F.c[0],F.c[2]);if(r>1100){const out=(F.c[0]*F.h[0]+F.c[2]*F.h[2])/r;if(out>-.4)F.h=norm(rotTo(F.h,norm([-F.c[0],0,-F.c[2]]),.035*dt));}}
+ else{const r=Math.hypot(F.c[0],F.c[2]);if(r>2300){const out=(F.c[0]*F.h[0]+F.c[2]*F.h[2])/r;if(out>-.4)F.h=norm(rotTo(F.h,norm([-F.c[0],0,-F.c[2]]),.012*dt));}
+  for(const[ix,iz,ir]of NVISL){const v=[ix-F.c[0],0,iz-F.c[2]],d=len(v);if(d<ir+1100&&dot(v,F.h)>0){const sd=[F.h[2],0,-F.h[0]],sg=dot(v,sd)>0?-1:1;F.h=norm(rotTo(F.h,mul(sd,sg),.03*dt));}}}
  F.c=madd(F.c,F.h,F.spd*dt);}
 // ---- 艦船：操艦・損傷表現・機銃・炸裂弾・主砲 ----
 function nvShipTick(s,dt){const K=NVK[s.k],F=NAV.F[s.team],sm=NVSTM[s.st];s.flash=Math.max(0,s.flash-dt*6);
  let tx=s.sx;if(s.k==='dd')tx+=Math.sin(G.time*.13+s.ph)*28; // 駆逐艦は之字運動
  const tg=nvSlot(F,tx,s.sz),ah=madd(tg,F.h,110);let w=[ah[0]-s.p[0],0,ah[2]-s.p[2]];w=len(w)>1?norm(w):F.h.slice();
+ for(const[ix,iz,ir]of NVISL){const dx=s.p[0]-ix,dz=s.p[2]-iz,d=Math.hypot(dx,dz);if(d<ir+300)w=norm(add(w,mul([dx/d,0,dz/d],(ir+300-d)/80)));}
  const vmax=K.spd*sm*s.slow,al=(tg[0]-s.p[0])*F.h[0]+(tg[2]-s.p[2])*F.h[2],want=clamp(F.spd+al*.05,1.5,vmax);s.spd+=(want-s.spd)*Math.min(1,dt*.3);
  const of=s.f;s.f=rotTo(s.f,w,K.turn*(.45+.55*sm)*dt);s.f=norm([s.f[0],0,s.f[2]]);const tr=dot(sub(s.f,of),[s.f[2],0,-s.f[0]])/Math.max(dt,1e-4);
  s.bank+=(clamp(-tr*1.6,-.08,.08)+Math.sin(G.time*.4+s.ph)*.012+(s.st>=3?.05:0)-s.bank)*Math.min(1,dt*.8);
@@ -2680,12 +2682,12 @@ function nvShipTick(s,dt){const K=NVK[s.k],F=NAV.F[s.team],sm=NVSTM[s.st];s.flas
  const TR=nvTur(s.k);if(TR){const tgt=s.tgt&&!s.tgt.dead?s.tgt:null;TR[0].forEach((o,i)=>{let d;if(tgt){d=[tgt.p[0]-s.p[0],0,tgt.p[2]-s.p[2]];d=norm(d);}else d=mul(s.f,TR[2][i]);s.ta[i]=norm(rotTo(s.ta[i],d,.5*dt));});}
  // 機銃
  s.aacd-=dt;if(s.aacd<=0){s.aacd=K.aa/sm*rnd(.8,1.25);const t=nvAirTgt(s,650,0);if(t){const sd=Math.random()<.5?1:-1,mz=add(add(madd(s.p,s.f,rnd(z0*.5,z1*.5)),mul(s.r,K.sz[2]*.7*sd)),[0,K.hy+7,0]);
-   if(t===P){const d=dist(P.p,mz),tp=madd(P.p,P.f,P.spd*d/430);BL.push({p:mz,v:mul(norm(add(norm(sub(tp,mz)),mul(rdir(),.05*(1+P.ti)))),430),life:1.8,en:true,dmg:1.6});spatial(mz,(v,lp,pan)=>SFX.gun(v*.4,lp,pan),1200);}
+   if(t===P){const d=dist(P.p,mz),tp=madd(P.p,P.f,P.spd*d/430);BL.push({p:mz,v:mul(norm(add(norm(sub(tp,mz)),mul(rdir(),.07*(1+P.ti)))),430),life:1.8,en:true,dmg:1.1});spatial(mz,(v,lp,pan)=>SFX.gun(v*.4,lp,pan),1200);}
    else{const v=mul(norm(add(norm(sub(madd(t.p,t.f,t.spd*.8),mz)),mul(rdir(),.06))),430);NAV.NB.push({p:mz,v,life:1.6,team:s.team,vis:1});if(Math.random()<.07*sm)nvFDmg(t,1,'aa');}}}
  // 炸裂弾（高射砲）：航空機の近くで炸裂。命中率は高いが頻度は低い
  if(K.flak){s.flcd-=dt*sm;if(s.flcd<=0){const t=nvAirTgt(s,1150,170);if(t){s.flcd=K.flak*rnd(.85,1.25);nvFlak(s,t);}else s.flcd=1;}}
  // 主砲（艦隊決戦のみ）：最寄りの敵艦を狙う。遅い・損傷した艦ほど当たりやすい
- if(K.main&&NAV.ph==='fb'){s.tgtT-=dt;if(s.tgtT<=0){s.tgtT=3;s.tgt=null;let bd=1e9;for(const o of NAV.S)if(o.team!==s.team&&!o.dead){const d=dist(o.p,s.p);if(d>2300)continue;const sc=d+(o.k==='cv'?700:0);if(sc<bd){bd=sc;s.tgt=o;}}}
+ if(K.main&&NAV.ph==='fb'){s.tgtT-=dt;if(s.tgtT<=0){s.tgtT=3;s.tgt=null;let bd=1e9;for(const o of NAV.S)if(o.team!==s.team&&!o.dead){const d=dist(o.p,s.p);if(d>2500)continue;const sc=d+(o.k==='cv'?700:0);if(sc<bd){bd=sc;s.tgt=o;}}}
   s.mcd-=dt*sm;if(s.mcd<=0&&s.tgt&&!s.tgt.dead){s.mcd=K.main.cd*rnd(.9,1.15);nvSalvo(s);}}}
 function nvAirTgt(s,R,rmin){let best=null,bd=R;const L=s.team==='e'?NAV.AA:NAV.EA;for(const a of L){const d=dist(a.p,s.p);if(d<bd&&d>rmin){bd=d;best=a;}}return best;}
 function nvHitP(s,t){const sr=clamp(t.spd/Math.max(1,NVK[t.k].spd),0,1);return clamp((.22+.3*(1-sr)+.05*t.st)*[1,.85,.7,.55][s.st],.08,.8);}
@@ -2697,16 +2699,16 @@ function nvSalvo(s){const K=NVK[s.k],TR=nvTur(s.k),t=s.tgt,hp=nvHitP(s,t);let n=
   for(let k=0;k<5;k++)part(mz,add(mul(s.ta[i],rnd(20,40)),mul(rdir(),8)),rnd(.25,.5),rnd(1.5,2.5),[1,.7,.3],1);part(mz,[0,5,0],rnd(1.6,2.4),4,[.32,.32,.34],0,-1,5,0,0,.45);});
  if(n)spatial(s.p,(v,lp,pan,far)=>SFX.boom(.9+K.main.dmg*.06,v*.55,lp,pan,far),4000,140,BOOM_DELAY);}
 function nvFlak(s,t){const K=NVK[s.k],mz=add(madd(s.p,s.f,rnd(K.sz[0]*.3,K.sz[1]*.3)),[0,K.hy+10,0]),d=dist(t.p,mz),T=d/330,aim=madd(t.p,t.f,t.spd*T);
- const err=t===P?9+28*P.ti+(P.boosting?10:0):26,bp=madd(aim,rdir(),rnd(0,err));NAV.FK.push({p:mz,v:mul(sub(bp,mz),1/T),t:0,T,team:s.team});
+ const err=t===P?15+30*P.ti+(P.boosting?12:0):26,bp=madd(aim,rdir(),rnd(0,err));NAV.FK.push({p:mz,v:mul(sub(bp,mz),1/T),t:0,T,team:s.team});
  part(mz,[0,4,0],1,2.4,[.4,.4,.42],0,-1,3,0,0,.35);}
 function nvBurst(f){const p=f.p,de=dist(p,eye),ne=de<60;if(de>25)part(p,[0,0,0],.16,ne?.9:2.2,[1,.82,.4],1);addLight(p,.8);for(let i=0;i<5;i++)part(p,mul(rdir(),rnd(20,45)),rnd(.2,.4),.5,[1,.7,.3],1,10);
  for(let i=0;i<3;i++)part(madd(p,rdir(),rnd(0,4)),mul(rdir(),rnd(1,3)),rnd(2.6,3.6),rnd(3.5,5),[.09,.09,.1],0,-.5,3,.6,0,.85);
  spatial(p,(v,lp,pan,far)=>SFX.boom(.45,v*.45,lp,pan,far),2500,70);
- const L=f.team==='e'?NAV.AA:NAV.EA;for(const a of L){const d=dist(a.p,p);if(d<24){if(a===P){if(P.inv<=0){hurtP(3+9*(1-d/24));if(G.time-(NAV.flkMsg||0)>4){NAV.flkMsg=G.time;msg('','炸裂弾 至近弾！ 旋回・加速で照準を外せ',1.4);}}}else nvFDmg(a,1+1.5*(1-d/24),'aa');}}}
+ const L=f.team==='e'?NAV.AA:NAV.EA;for(const a of L){const d=dist(a.p,p);if(d<(a===P?20:24)){if(a===P){if(P.inv<=0){hurtP(2+5*(1-d/20));if(G.time-(NAV.flkMsg||0)>4){NAV.flkMsg=G.time;msg('','炸裂弾 至近弾！ 旋回・加速で照準を外せ',1.4);}}}else nvFDmg(a,1+1.5*(1-d/24),'aa');}}}
 // ---- 航空機（敵・味方の戦闘機AI）----
-function nvMkF(team,kind,p,f,o){const a=Object.assign({type:'fighter',nv:1,team,kind,p:p.slice(),f:norm(f),bank:0,spd:80,turn:rnd(1,1.15),hp:team==='a'?16:9,max:team==='a'?16:9,cd:rnd(1,3),burst:0,bt:0,rad:6,flash:0,sc:150,ti:0,tgt:null,tT:0,role:'cap',as:'',ph2:rnd(0,6.28),ev:0},o||{});ebasis(a);return a;}
+function nvMkF(team,kind,p,f,o){const a=Object.assign({type:'fighter',nv:1,team,kind,p:p.slice(),f:norm(f),bank:0,spd:80,turn:team==='e'?rnd(.82,.96):rnd(1,1.15),hp:team==='a'?16:7,max:team==='a'?16:7,cd:rnd(2,4),burst:0,bt:0,rad:6,flash:0,sc:150,ti:0,tgt:null,tT:0,role:'cap',as:'',ph2:rnd(0,6.28),ev:0},o||{});ebasis(a);return a;}
 function nvSteer(a,want,dt,spdT){if(a.p[1]<50||a.p[1]+a.f[1]*a.spd*1.4<40)want=norm([want[0],Math.max(want[1],.6),want[2]]);if(a.p[1]>900)want=norm([want[0],Math.min(want[1],-.25),want[2]]);
- const r=Math.hypot(a.p[0],a.p[2]);if(r>1950)want=norm(lerp(want,norm([-a.p[0],0,-a.p[2]]),.7));
+ const r=Math.hypot(a.p[0],a.p[2]);if(r>3500)want=norm(lerp(want,norm([-a.p[0],0,-a.p[2]]),.7));
  const nf=rotTo(a.f,want,a.turn*dt),lat=dot(sub(nf,a.f),a.r0||[1,0,0])/Math.max(dt,1e-4);a.f=nf;a.bank+=(clamp(lat*1.4,-1.3,1.3)-a.bank)*Math.min(1,dt*3);ebasis(a);
  a.spd+=(spdT-a.spd)*Math.min(1,dt*.8);a.p=madd(a.p,a.f,a.spd*dt);if(a.p[1]<ground(a.p[0],a.p[2])+3)nvFDmg(a,99,'crash');}
 function nvPickAir(a,L){let best=null,bd=2600;const FC=NAV.F[a.team].c;for(const t of L){if(!nvAlive(t))continue;let d=dist(t.p,a.p);if(t.doom)d*=.7;if(t===P)d*=.85;if(NAV.ph==='fb'&&a.team==='a')d=d*.6+Math.hypot(t.p[0]-FC[0],t.p[2]-FC[2])*.4;if(d<bd){bd=d;best=t;}}return best;}
@@ -2725,16 +2727,16 @@ function nvFT(a,dt){if(a.team==='a'){a.flash=Math.max(0,a.flash-dt*6);}const foe
  if(!want&&a.role==='atk'){if(!a.ts||a.ts.dead){a.ts=nvPickShip(a);a.as='in';}const s=a.ts;if(s){const sp=add(s.p,[0,8,0]),dh=Math.hypot(sp[0]-a.p[0],sp[2]-a.p[2]);
    if(a.as==='in'){want=norm(sub([sp[0],270,sp[2]],a.p));spdT=95;if(dh<720)a.as='dive';}
    else if(a.as==='dive'){want=norm(sub(madd(sp,s.f,s.spd*2),a.p));spdT=118;if(dist(a.p,sp)<260||a.p[1]<140){a.as='out';a.outT=7;
-     NAV.BM.push({p:madd(a.p,a.u,-1.5),v:mul(a.f,a.spd*.7),hit:Math.random()<.5,tgt:s,team:a.team,dmg:a.team==='e'?9:8});}}
+     NAV.BM.push({p:madd(a.p,a.u,-1.5),v:mul(a.f,a.spd*.7),hit:Math.random()<.5,tgt:s,team:a.team,dmg:a.team==='e'?7:8});}}
    else{want=norm([a.f[0],.4,a.f[2]]);spdT=105;a.outT-=dt;if(a.outT<=0){a.as='in';if(Math.random()<.4)a.ts=null;}}}else a.role='cap';}
  if(!want){a.tT-=dt;if(a.tT<=0||!nvAlive(a.tgt)){a.tT=rnd(1.5,3);a.tgt=nvPickAir(a,foes);}
   const t=a.tgt;if(a.ev>0){a.ev-=dt;want=a.evd;spdT=95;}
-  else if(t){const d=dist(t.p,a.p),aim=madd(t.p,t.f,(t.spd||80)*d/420);want=norm(sub(aim,a.p));spdT=Math.max(80,(t.spd||80)*1.05);
-   if(a.cd<=0&&d<430&&dot(want,a.f)>.975){a.burst=.45;a.cd=rnd(1.5,2.7);}
+  else if(t){const d=dist(t.p,a.p),aim=madd(t.p,t.f,(t.spd||80)*d/420);want=norm(sub(aim,a.p));spdT=a.team==='e'?Math.max(74,(t.spd||80)*.92):Math.max(80,(t.spd||80)*1.05);
+   if(a.cd<=0&&d<(a.team==='e'?380:430)&&dot(want,a.f)>(a.team==='e'?.984:.975)){a.burst=a.team==='e'?.3:.45;a.cd=a.team==='e'?rnd(2.4,3.8):rnd(1.5,2.7);}
    if(t!==P&&t.tgt===a&&d<170&&dot(t.f,norm(sub(a.p,t.p)))>.9&&Math.random()<dt*1.2){a.ev=rnd(1,1.8);a.evd=norm([rnd(-1,1),rnd(.1,.5),rnd(-1,1)]);}}
   else{const FC=NAV.F[a.team].c,th=G.time*.2+a.ph2;want=norm(sub([FC[0]+Math.cos(th)*350,330,FC[2]+Math.sin(th)*350],a.p));}}
  nvSteer(a,want,dt,spdT);
- if(a.burst>0){a.burst-=dt;a.bt-=dt;if(a.bt<=0){a.bt=.1;const t=a.tgt,mz=madd(a.p,a.f,5);if(t===P&&P.alive)eBullet(mz,400,.03);else NAV.NB.push({p:mz,v:mul(norm(add(a.f,mul(rdir(),.028))),420),life:1.1,team:a.team});spatial(a.p,(v,lp,pan)=>SFX.gun(v*.5,lp,pan),1300);}}
+ if(a.burst>0){a.burst-=dt;a.bt-=dt;if(a.bt<=0){a.bt=.1;const t=a.tgt,mz=madd(a.p,a.f,5);if(t===P&&P.alive){const d=dist(P.p,mz),tp=madd(P.p,P.f,P.spd*d/400);BL.push({p:mz,v:mul(norm(add(norm(sub(tp,mz)),mul(rdir(),.05))),400),life:2,en:true,dmg:1.2});}else NAV.NB.push({p:mz,v:mul(norm(add(a.f,mul(rdir(),.028))),420),life:1.1,team:a.team});spatial(a.p,(v,lp,pan)=>SFX.gun(v*.5,lp,pan),1300);}}
  if(a.hp<a.max*.5&&Math.random()<dt*14)part(a.p,[0,3,0],rnd(1,1.6),.8,[.2,.2,.21],0,-2,2.2,0,0,.5);}
 function nvFDmg(a,d,src){if(!nvAlive(a)||a===P)return;if(a.wid&&a.wid[0]==='A'&&src!=='crash'&&NAV.ph!=='fb')d*=.35;if(a.doom&&!NAV.doomed&&src!=='crash')d*=.4;a.hp-=d;a.flash=1;if(a.hp<=0)navFDie(a,src);}
 function navFDie(a,src){if(a._cnt)return;a._cnt=1;a.dead=true;
@@ -2819,19 +2821,21 @@ function navStart(){nvInit();NAV.on=1;DUEL.ul=Object.assign({},UL);UL.msl=1;UL.w
  radio('nvin',"Pixel One, this is Task Force Command. Enemy fleet is out there somewhere. Lead your strike group, find them, and hit them hard. Torpedoes are loaded.",'こちら機動部隊司令部。敵艦隊はこの海域のどこかにいる。攻撃隊を率いて索敵、発見しだい叩け。魚雷は装填済みだ。',{pri:1,cd:0});}
 function navHeal(){if(!P.alive)return;P.hp=100;P.ms=6;P.heat=0;P.over=false;NAV.tor=2;NAV.torR=0;}
 function navPlaceP(pos,look){P.p=pos.slice();P.f=norm([look[0]-pos[0],0,look[2]-pos[2]]);P.u=[0,1,0];P.r=norm(cross(P.f,P.u));camF=P.f.slice();camU=P.u.slice();P.spd=UV.cruise();P.man=null;}
-function navRaidSetup(n){const g=n===1?{e:[[900,0,850],[-1,0,0]],a:[[-1300,0,-1300],[1,0,0]],p:[-1250,260,-1020]}:{e:[[-1000,0,900],[1,0,0]],a:[[1250,0,-1250],[-1,0,0]],p:[1200,260,-980]};
- for(const[t,q]of[['e',g.e],['a',g.a]]){NAV.F[t]={c:q[0].slice(),h:q[1].slice(),spd:t==='a'?6:9,mode:'line'};nvTeleport(t);}
+function navRaidSetup(n){const far=q=>NVISL.every(([x,z,r])=>Math.hypot(q[0]-x,q[2]-z)>r+1100);let ta,te,ac,ec,k=0;do{ta=rnd(0,6.283);te=ta+Math.PI+rnd(-.9,.9);ac=[Math.cos(ta)*2300,0,Math.sin(ta)*2300];const re=rnd(1900,2300);ec=[Math.cos(te)*re,0,Math.sin(te)*re];}while(k++<200&&!(far(ac)&&far(ec)));
+ const tan=t=>{const sg=Math.random()<.5?1:-1;return[-Math.sin(t)*sg,0,Math.cos(t)*sg];},eh=norm(add(tan(te),mul([-ec[0],0,-ec[2]],rnd(0,.3)/2000)));
+ const g={e:[ec,eh],a:[ac,tan(ta)],p:add(madd(ac,norm([-ac[0],0,-ac[2]]),260),[0,260,0])};
+ for(const[t,q]of[['e',g.e],['a',g.a]]){NAV.F[t]={c:q[0].slice(),h:q[1].slice(),spd:t==='a'?6:8,mode:'line'};nvTeleport(t);}
  const back=E.filter(e=>e.nv&&e.type==='fighter'&&!e.dead).length;NAV.eRes+=back;E=E.filter(e=>!e.nv);MSL=MSL.filter(m=>!m.en);BL=[];NAV.NB=[];NAV.SH=[];NAV.FK=[];NAV.BM=[];NAV.TP=[];
- NAV.ph='r'+n+'s';NAV.spot=0;NAV.rcT=0;NAV.raid=n;const ec=NAV.F.e.c,ang=Math.atan2(ec[2]-g.p[2],ec[0]-g.p[0])+rnd(-.3,.3);navPlaceP(g.p,[g.p[0]+Math.cos(ang)*100,0,g.p[2]+Math.sin(ang)*100]);navHeal();
+ NAV.ph='r'+n+'s';NAV.spot=0;NAV.rcT=4;NAV.rc=null;NAV.raid=n;navPlaceP(g.p,[0,0,0]);navHeal();
  nvWingSpawn(n===1);}
-function navSpot(){const n=NAV.raid;NAV.spot=1;NAV.ph='r'+n+'a';NAV.tLeft=n===1?150:120;for(const s of NAV.S)if(s.team==='e'&&!s.dead&&!E.includes(s))E.push(s);
- const cnt=Math.min(NAV.eRes,6+(n===2?Math.max(0,NAV.eBack||0):0)),ec=NAV.F.e.c;NAV.eRes-=cnt;
+function navSpot(){const n=NAV.raid;NAV.spot=1;NAV.ph='r'+n+'a';NAV.tLeft=n===1?90:75;for(const s of NAV.S)if(s.team==='e'&&!s.dead&&!E.includes(s))E.push(s);
+ const cnt=Math.min(NAV.eRes,5+(n===2?Math.min(2,Math.max(0,NAV.eBack||0)):0)),ec=NAV.F.e.c;NAV.eRes-=cnt;
  for(let i=0;i<cnt;i++){const a=i/cnt*6.28+rnd(-.2,.2),r=rnd(250,480),p=[ec[0]+Math.cos(a)*r,rnd(300,460),ec[2]+Math.sin(a)*r];E.push(nvMkF('e',nvKind('e',i),p,sub([P.p[0],p[1],P.p[2]],p)));}
  const tg=NAV.S.filter(s=>s.team==='e'&&!s.dead);let k=0;for(const a of NAV.AF)if(a.wid){a.form=null;a.role='tor';a.as='';a.torT=0;a.ts=tg[(k++*3+1)%tg.length];}
  msg('TALLY HO','敵艦隊発見！ 攻撃開始 — 制限時間 '+NAV.tLeft+'秒',4);SFX.warn();
  radio('spot'+n,"Tally ho! Enemy fleet in sight! All planes, attack! Torpedo bombers, go for the big ones!",'敵艦隊発見！ 全機突撃せよ！ 雷撃は大物を狙え！',{pri:1,cd:0});
  const v=tg.filter(s=>s.k==='cv'||s.k==='bb');if(P.alive&&v.length)kcTrigger('navSpot',add(v[0].p,[0,10,0]),{intro:1,dual:v.length>1?[v[0],v[1]]:undefined,dlab:v.length>1?['敵'+NVK[v[0].k].n,'敵'+NVK[v[1].k].n]:undefined,txt:['TALLY HO','敵艦隊発見','#ff6a4a'],stopT:.01,dur:3.8,slow:1,push:.2});}
-function navWithdraw(){const n=NAV.raid;NAV.ph='r'+n+'w';msg('攻撃終了','全機、母艦へ帰投せよ',4);tone(660,.2,'triangle',.08);
+function navWithdraw(){const n=NAV.raid;NAV.ph='r'+n+'w';msg('攻撃終了','敵艦隊から離脱せよ（2200m）／ または母艦へ帰投',4);tone(660,.2,'triangle',.08);
  radio('wd'+n,"Time's up! All planes, break off and return to the carrier!",'時間だ！ 全機攻撃やめ、母艦へ帰投せよ！',{pri:1,cd:0});
  for(const a of NAV.AF)if(a.wid&&!a.doom){a.role='cap';a.form={lead:P,o:NAV.wing.find(w=>w.id===a.wid).o};}}
 function navDoom(){if(NAV.doomed)return;NAV.doomed=1;const bs=NAV.AF.filter(a=>a.doom&&!a.dead);
@@ -2842,10 +2846,10 @@ function navNext(){const n=NAV.raid;if(NAV.tr)return;
  if(n===1)NAV.tr={t:0,mid:0,ti:'第二次 遊撃',sb:'補給完了 — 再び敵艦隊を索敵せよ',fn:()=>{NAV.eBack=E.filter(e=>e.nv&&e.type==='fighter'&&!e.dead).length;navRaidSetup(2);msg('遊撃 2/2','敵艦隊は移動した。再び索敵せよ',4);radio('r2',"Rearmed and refueled. The enemy fleet has moved. Find them again, Pixel One.",'補給完了。敵艦隊は移動した。もう一度見つけ出せ、ピクセル1。',{pri:1,cd:0});}};
  else NAV.tr={t:0,mid:0,ti:'艦隊決戦',sb:'全艦・全機出撃 — 敵艦隊を殲滅せよ',fn:navFBSetup};}
 function navFBSetup(){NAV.ph='fb';E=E.filter(e=>!e.nv);MSL=MSL.filter(m=>!m.en);BL=[];NAV.NB=[];NAV.SH=[];NAV.FK=[];NAV.BM=[];NAV.TP=[];NAV.eRes=Math.max(0,24-NAV.eKill);
- NAV.F.a={c:[-800,0,0],h:[0,0,-1],spd:10,mode:'circ',R:800};NAV.F.e={c:[800,0,0],h:[0,0,1],spd:10,mode:'circ',R:800};nvTeleport('a');nvTeleport('e');nvReform('a');nvReform('e');
+ NAV.F.a={c:[-950,0,0],h:[0,0,-1],spd:8,mode:'circ',R:950,sc:.6};NAV.F.e={c:[950,0,0],h:[0,0,1],spd:8,mode:'circ',R:950,sc:.6};nvTeleport('a');nvTeleport('e');nvReform('a');nvReform('e');
  for(const s of NAV.S)if(s.team==='e'&&!s.dead)E.push(s);
- NAV.AF=[];const na=Math.max(0,11-NAV.aLost);for(let i=0;i<na;i++){const a=i/na*6.28,p=[-800+Math.cos(a)*260,rnd(240,380),Math.sin(a)*260];NAV.AF.push(nvMkF('a',nvKind('a',i),p,[1,0,rnd(-.3,.3)],{role:i%2?'atk':'cap',hp:16,max:16}));}
- navPlaceP([-620,300,-120],[800,0,0]);navHeal();NAV.lnT=1;
+ NAV.AF=[];const na=Math.max(0,11-NAV.aLost);for(let i=0;i<na;i++){const a=i/na*6.28,p=[-950+Math.cos(a)*260,rnd(240,380),Math.sin(a)*260];NAV.AF.push(nvMkF('a',nvKind('a',i),p,[1,0,rnd(-.3,.3)],{role:i%2?'atk':'cap',hp:16,max:16}));}
+ navPlaceP([-760,300,-120],[950,0,0]);navHeal();NAV.lnT=1;
  const cvs=NAV.S.filter(s=>s.team==='e'&&s.k==='cv'&&!s.dead);for(let i=0;i<4&&NAV.eRes>0&&cvs.length;i++)nvLaunch(cvs[i%cvs.length],i);
  const aCv=NAV.S.find(s=>s.team==='a'&&s.k==='cv'),eT=NAV.S.find(s=>s.team==='e'&&!s.dead&&(s.k==='bb'||s.k==='cv'))||NAV.S.find(s=>s.team==='e'&&!s.dead);
  if(eT)kcTrigger('navFB',lerp(aCv.p,eT.p,.5),{intro:1,dual:[aCv,eT],dlab:['味方旗艦','敵'+NVK[eT.k].n],dcol:['#6fe0ff','#ff6a4a'],txt:['FLEET BATTLE','艦隊決戦 — 敵艦隊を殲滅せよ','#ffd23f'],stopT:.01,dur:4.6,slow:1,push:.18});
@@ -2869,7 +2873,7 @@ function navTick(dt){if(!NAV.on||!NAV.S)return;
  for(const k of['a','e'])nvFleetMove(NAV.F[k],dt);
  NAV.AA=P.alive?[P]:[];for(const a of NAV.AF)if(!a.dead)NAV.AA.push(a);NAV.EA=E.filter(e=>e.nv&&e.type==='fighter'&&!e.dead);
  for(const s of NAV.S)if(!s.dead)nvShipTick(s,dt);
- for(let i=0;i<NAV.S.length;i++){const a=NAV.S[i];if(a.dead)continue;for(let j=i+1;j<NAV.S.length;j++){const b=NAV.S[j];if(b.dead)continue;const dx=b.p[0]-a.p[0],dz=b.p[2]-a.p[2],d=Math.hypot(dx,dz),mn=a.k==='dd'&&b.k==='dd'?55:80;if(d<mn&&d>.1){const k=(mn-d)*.5*Math.min(1,dt*2)/d;a.p[0]-=dx*k;a.p[2]-=dz*k;b.p[0]+=dx*k;b.p[2]+=dz*k;}}}
+ for(let i=0;i<NAV.S.length;i++){const a=NAV.S[i];if(a.dead)continue;for(let j=i+1;j<NAV.S.length;j++){const b=NAV.S[j];if(b.dead)continue;const dx=b.p[0]-a.p[0],dz=b.p[2]-a.p[2],d=Math.hypot(dx,dz),mn=a.k==='dd'&&b.k==='dd'?70:110;if(d<mn&&d>.1){const k=(mn-d)*.5*Math.min(1,dt*2)/d;a.p[0]-=dx*k;a.p[2]-=dz*k;b.p[0]+=dx*k;b.p[2]+=dz*k;}}}
  if(!NAV.tr){for(const a of NAV.AF)if(!a.dead)nvFT(a,dt);for(const e of NAV.EA)nvFT(e,dt);}NAV.AF=NAV.AF.filter(a=>!a.dead);
  nvProj(dt);NAV.torCd=Math.max(0,NAV.torCd-dt);
  if(P.alive&&P.inv<=0&&P.p[1]<70)for(const s of NAV.S){if(s.dead||dist(s.p,P.p)>160)continue;for(const[c,r]of hitSpheres(s))if(dist(c,P.p)<r+2){P.crashHit=true;hurtP(999);break;}}
@@ -2877,11 +2881,12 @@ function navTick(dt){if(!NAV.on||!NAV.S)return;
 function nvPhase(dt){const ph=NAV.ph;if(ph==='win'||ph==='lose')return;if(G.state!=='play')return;
  if(!NAV.S.some(s=>s.team==='e'&&!s.dead)){navWin();return;}const aCv=NAV.S.find(s=>s.team==='a'&&s.k==='cv');if(aCv.dead){navLose();return;}if(NAV.tr)return;
  const s=ph[2];
- if(ph[0]==='r'&&s==='s'){NAV.rcT-=dt;if(NAV.rcT<=0){NAV.rcT=12;const a=rnd(0,6.28),r=rnd(80,260);NAV.rc=[NAV.F.e.c[0]+Math.cos(a)*r,0,NAV.F.e.c[2]+Math.sin(a)*r];}
-  const ec=NAV.F.e.c;if(P.alive&&Math.hypot(P.p[0]-ec[0],P.p[2]-ec[2])<1300)navSpot();}
- else if(ph[0]==='r'&&s==='a'){NAV.tLeft-=dt;if(NAV.raid===1&&NAV.tLeft<45)navDoom();if(NAV.tLeft<=0)navWithdraw();}
- else if(ph[0]==='r'&&s==='w'){if(NAV.raid===1)navDoom();if(P.alive&&Math.hypot(P.p[0]-aCv.p[0],P.p[2]-aCv.p[2])<800)navNext();}
- else if(ph==='fb'){NAV.lnT-=dt;if(NAV.lnT<=0){NAV.lnT=2.4;const cvs=NAV.S.filter(o=>o.team==='e'&&o.k==='cv'&&!o.dead);if(cvs.length&&NAV.eRes>0&&NAV.EA.length<10)nvLaunch(cvs[(NAV.lc||0)%cvs.length],0);}
+ if(ph[0]==='r'&&s==='s'){NAV.rcT-=dt;if(NAV.rcT<=0){const first=!NAV.rc;NAV.rcT=25;const a=rnd(0,6.28),r=rnd(450,850);NAV.rc=[NAV.F.e.c[0]+Math.cos(a)*r,0,NAV.F.e.c[2]+Math.sin(a)*r];
+   if(first)radio('rc'+NAV.raid,"Recon plane reports possible enemy contact. Position is rough. You'll have to search the area yourself.",'偵察機より入電。敵艦隊らしき影を発見、ただし位置は不正確。推定海域を自分の目で探せ。',{pri:1,cd:0});else msg('','偵察機より続報 — 推定海域を更新',1.6);}
+  if(P.alive&&NAV.S.some(o=>o.team==='e'&&!o.dead&&Math.hypot(P.p[0]-o.p[0],P.p[2]-o.p[2])<1350))navSpot();}
+ else if(ph[0]==='r'&&s==='a'){NAV.tLeft-=dt;if(NAV.raid===1&&NAV.tLeft<30)navDoom();if(NAV.tLeft<=0)navWithdraw();}
+ else if(ph[0]==='r'&&s==='w'){if(NAV.raid===1)navDoom();if(P.alive&&(Math.hypot(P.p[0]-aCv.p[0],P.p[2]-aCv.p[2])<800||!NAV.S.some(o=>o.team==='e'&&!o.dead&&Math.hypot(P.p[0]-o.p[0],P.p[2]-o.p[2])<2200)))navNext();}
+ else if(ph==='fb'){NAV.lnT-=dt;if(NAV.lnT<=0){NAV.lnT=2.4;const cvs=NAV.S.filter(o=>o.team==='e'&&o.k==='cv'&&!o.dead);if(cvs.length&&NAV.eRes>0&&NAV.EA.length<7)nvLaunch(cvs[(NAV.lc||0)%cvs.length],0);}
   if(NAV.tor<2){NAV.torR-=dt;if(NAV.torR<=0){NAV.tor++;NAV.torR=NAV.tor<2?20:0;msg('','魚雷 装填完了（'+NAV.tor+'/2）',1.2);tone(740,.08,'square',.04);}}
   NAV.atkMsg-=dt;if(NAV.atkMsg<=0&&NAV.EA.some(e=>e.role==='atk'&&(e.as==='dive'||e.as==='in')&&Math.hypot(e.p[0]-NAV.F.a.c[0],e.p[2]-NAV.F.a.c[2])<800)){NAV.atkMsg=14;msg('','⚠ 敵攻撃機が味方艦隊へ接近中！',2);radio('eatk',"Bandits diving on the fleet! Get them off us!",'敵機が艦隊に急降下中！ 追い払え！',{cd:12});}}}
 function navTorp(){if(!NAV.on||G.kc||!P||!P.alive||G.state!=='play'||NAV.tr)return;if(NAV.ph==='win'||NAV.ph==='lose')return;
@@ -2910,12 +2915,13 @@ function navHud(){if(!NAV.on||!NAV.S||!P)return;const W=VW,cx=W/2,portrait=VH>VW
  for(const e of NAV.EA)if(e.role==='atk'&&e.as==='dive'){const p=proj(e.p);if(p.w>0&&(G.time*6|0)%2)T('!',p.x,p.y-14,'#ff4040',14,'center');}
  // 推定位置（索敵中）
  if(ph[2]==='s'&&NAV.rc&&P.alive){const p=proj(add(NAV.rc,[0,40,0])),d=Math.hypot(NAV.rc[0]-P.p[0],NAV.rc[2]-P.p[2]);
-  if(p.w>0&&Math.abs(p.nx)<.95&&Math.abs(p.ny)<.95){hx.strokeStyle='#ffd23f';hx.setLineDash([3,4]);hx.beginPath();hx.arc(p.x,p.y,16,0,7);hx.stroke();hx.setLineDash([]);T('敵艦隊（推定） '+(d|0)+'m',p.x,p.y-22,'#ffd23f',9,'center');}
-  else{let dx=p.nx,dy=p.ny;if(p.w<0){dx=-dx;dy=-dy;}const a=Math.atan2(-dy*VH/2,dx*VW/2),x=cx+Math.cos(a)*(VW/2-30),y=VH/2+Math.sin(a)*(VH/2-30);hx.fillStyle='#ffd23f';hx.save();hx.translate(x,y);hx.rotate(a);hx.beginPath();hx.moveTo(11,0);hx.lineTo(-6,-8);hx.lineTo(-6,8);hx.fill();hx.restore();T('敵艦隊? '+(d|0)+'m',x,y+17,'#ffd23f',9,'center');}}
+  if(d<950){if((G.time*2|0)%2)T('推定海域内 ─ 目視で敵艦隊を探せ',cx,VH*.3,'#ffd23f',11,'center');}
+  else if(p.w>0&&Math.abs(p.nx)<.95&&Math.abs(p.ny)<.95){hx.strokeStyle='#ffd23f';hx.setLineDash([3,4]);hx.beginPath();hx.arc(p.x,p.y,16,0,7);hx.stroke();hx.setLineDash([]);T('推定海域 '+(d|0)+'m',p.x,p.y-22,'#ffd23f',9,'center');}
+  else{let dx=p.nx,dy=p.ny;if(p.w<0){dx=-dx;dy=-dy;}const a=Math.atan2(-dy*VH/2,dx*VW/2),x=cx+Math.cos(a)*(VW/2-30),y=VH/2+Math.sin(a)*(VH/2-30);hx.fillStyle='#ffd23f';hx.save();hx.translate(x,y);hx.rotate(a);hx.beginPath();hx.moveTo(11,0);hx.lineTo(-6,-8);hx.lineTo(-6,8);hx.fill();hx.restore();T('推定海域 '+(d|0)+'m',x,y+17,'#ffd23f',9,'center');}}
  nvTorGuide();
  // フェーズ表示
  let t1='',col='#5ef0ff';const fm=t=>Math.floor(t/60)+':'+String(Math.max(0,Math.floor(t%60))).padStart(2,'0');
- if(ph[0]==='r'){const s=ph[2];t1='遊撃 '+NAV.raid+'/2 ─ '+(s==='s'?'索敵中':s==='a'?'攻撃  残り '+fm(Math.max(0,NAV.tLeft)):'撤退 ─ 母艦へ帰投せよ');col=s==='a'?(NAV.tLeft<20&&(G.time*3|0)%2?'#ff4040':'#ff9a5a'):'#5ef0ff';}
+ if(ph[0]==='r'){const s=ph[2];t1='遊撃 '+NAV.raid+'/2 ─ '+(s==='s'?'索敵中':s==='a'?'攻撃  残り '+fm(Math.max(0,NAV.tLeft)):'撤退 ─ 敵艦隊から離脱せよ');col=s==='a'?(NAV.tLeft<20&&(G.time*3|0)%2?'#ff4040':'#ff9a5a'):'#5ef0ff';}
  else if(ph==='fb'){t1='艦隊決戦';col='#ffd23f';}else if(ph==='win'){t1='VICTORY';col='#ffd23f';}else{t1='DEFEAT';col='#ff4a4a';}
  const y0=TOUCH?(portrait?206:136):(portrait?84:92),x0=12;T(t1,x0,y0,col,11,'left');
  const row=(team,y,lab,lc)=>{const L=NAV.S.filter(s=>s.team===team),wd=s=>({cv:12,bb:12,ca:9,dd:6})[s.k];let x=x0+26;T(lab,x-4,y+5,lc,8,'right');
@@ -2928,7 +2934,7 @@ function navHud(){if(!NAV.on||!NAV.S||!P)return;const W=VW,cx=W/2,portrait=VH>VW
  if(NAV.tr){const t=NAV.tr.t,a=t<1?t:t<2.3?1:Math.max(0,1-(t-2.3)/1.1);hx.fillStyle='rgba(0,0,0,'+a+')';hx.fillRect(0,0,VW,VH);if(t>.6&&t<2.9){hx.globalAlpha=Math.min(1,a*1.4);T(NAV.tr.ti,cx,VH*.45,'#ffd23f',20,'center');T(NAV.tr.sb,cx,VH*.45+24,'#dff',11,'center');hx.globalAlpha=1;}}}
 function navRadar(rp){if(!NAV.on||!NAV.S)return;for(const s of NAV.S)if(s.team==='a'&&!s.dead)rp(s.p,(x,y)=>{hx.fillStyle=s.k==='cv'?'#6fe0ff':'#3a8cff';const z=s.k==='cv'||s.k==='bb'?7:4;hx.fillRect(x-z/2,y-z/2,z,z);});
  for(const a of NAV.AF)rp(a.p,(x,y)=>{hx.fillStyle='#8fdcff';hx.fillRect(x-1,y-1,2,2);});
- if(NAV.ph[2]==='s'&&NAV.rc)rp(NAV.rc,(x,y)=>{if((G.time*2|0)%2){hx.strokeStyle='#ffd23f';hx.strokeRect(x-4,y-4,8,8);}});}
+ if(NAV.ph[2]==='s'&&NAV.rc)rp(NAV.rc,(x,y)=>{hx.strokeStyle='#ffd23f';hx.setLineDash([2,2]);hx.beginPath();hx.arc(x,y,Math.max(4,950*48/1600),0,7);hx.stroke();hx.setLineDash([]);});}
 // ---- メニュー：機体選択（所有している機体のみ）と、初回クリア後のスキン変更 ----
 function nvBtnRefresh(){const b=$('nvb');if(!b)return;const ok=navOpen();b.classList.toggle('locked',!ok);b.querySelector('small').innerHTML=ok?'NAVAL BATTLE<br>遊撃×2 → 艦隊決戦。空母を守り敵艦隊を殲滅せよ':'🔒 零戦・九七式・P-51 のいずれかを入手で解放';}
 function nvMenu(){if(!NAV.pick||!nvOwn((NVP.find(p=>p.k===NAV.pick)||{}).id))NAV.pick=(NVP.find(p=>nvOwn(p.id))||{}).k||'';
