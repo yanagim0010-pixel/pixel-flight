@@ -229,7 +229,12 @@ body.touch #hlpb{grid-column:1/-1}
 @keyframes gbs{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .gcd .sw{display:block;height:auto;aspect-ratio:8/5;border:1px solid #000}.gcd .sw.th{height:auto;aspect-ratio:8/5}.gcd:not(.big) .gfr{height:9.6em;box-sizing:border-box;overflow:hidden}.gcd:not(.big) .nm{height:2.5em;overflow:hidden;display:flex;align-items:center;justify-content:center}.gcd.big .gfr{min-height:0}.gcd .sw.th img,.skb .sw.th img,.gp .sw.th img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 .gcd .st{font-size:11px;margin-top:3px;letter-spacing:1px}.gcd .nm{font-size:11px;font-weight:bold;color:#fff;margin-top:2px;line-height:1.25}.gcd .kd{font-size:9px;color:#89a;line-height:1.4}
-.gcd .nw{position:absolute;top:-7px;right:-5px;background:#ff3d6e;color:#fff;font-size:9px;padding:1px 4px}.gcd .dp{position:absolute;top:-7px;right:-5px;background:#334;color:#ffd23f;font-size:9px;padding:1px 4px}
+.gfr{position:relative}
+.gcd .nw{position:absolute;top:6px;left:6px;z-index:3;background:linear-gradient(135deg,#ff3d6e,#ff8a3d);color:#fff;font-size:13px;font-weight:900;letter-spacing:2px;padding:3px 9px;border:2px solid #fff;box-shadow:0 0 10px #ff3d6e,0 0 20px rgba(255,61,110,.6);transform:rotate(-8deg);animation:nwp 1s ease-in-out infinite}
+@keyframes nwp{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(-8deg) scale(1.15)}}
+.gcd .dp{position:absolute;top:6px;right:6px;z-index:3;background:rgba(10,14,24,.85);color:#ffd23f;font-size:10px;padding:2px 6px;border:1px solid #6a5a2a}
+.gcd.dup .gfr{filter:saturate(.55) brightness(.78)}.gcd.dup.open .gfr::after{content:'所持済み';position:absolute;left:0;right:0;bottom:4px;font-size:9px;color:#9ab;letter-spacing:1px}
+.gcd.isnew .gfr{box-shadow:0 0 0 2px #ff3d6e inset,0 0 16px rgba(255,61,110,.55)}
 .gcd.big{width:min(84vw,380px,calc((100vh - 210px)*1.6));margin:0 auto}.gcd.big .gspin{display:block;position:static!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:8/5;image-rendering:pixelated;background:radial-gradient(ellipse at 50% 60%,#2a3c66,#0b0f1c 75%)}.gcd.big.r5 .gspin{background:radial-gradient(ellipse at 50% 60%,#6a4c10,#140e02 75%)}.gcd.big .nm{font-size:18px}.gcd.big .st{font-size:16px}.gcd.big .kd{font-size:11px}.gcd.big .gbk{font-size:60px}
 #gcSum{color:#cde;font-size:13px;min-height:18px;margin:6px 0}#gcSum b{color:#ffd23f}#gcEq{font-family:inherit;font-weight:bold;margin-left:6px;padding:5px 10px;border:none;background:#5ef0ff;color:#04121a;cursor:pointer}
 .gcBt button{font-family:inherit;font-weight:bold;font-size:15px;padding:10px 26px;margin:4px;border:none;cursor:pointer}#gcSkip{background:#334c;color:#cde;position:fixed;right:14px;bottom:14px;z-index:5}#gcClose{background:#ffd23f;color:#111}
@@ -260,7 +265,7 @@ body.touch #hlpb{grid-column:1/-1}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v12.3</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v12.4</span></div>
 <div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><button id="kcb"></button><button id="apb"></button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="hlp" class="pk"><div class="pkb"><div class="pkh">HOW TO PLAY</div><div class="pks">操作方法</div>
@@ -3365,12 +3370,12 @@ function gShow(out,back){gClear();const top=Math.max(...out.map(o=>o.s.r)),ov=$(
  gAt(1500,()=>{ov.classList.add('flash');if(top>=4){ov.classList.add('rays','r'+top);}if(top===5){ov.classList.add('shake');const sp=$('gcSpark');for(let i=0;i<46;i++){const e=document.createElement('i'),a=Math.random()*6.283,d=30+Math.random()*45;e.style.setProperty('--dx',Math.cos(a)*d+'vmin');e.style.setProperty('--dy',Math.sin(a)*d+'vmin');e.style.animationDelay=(Math.random()*.25)+'s';e.style.background=['#ffd23f','#fff','#ff9a3d','#ffe9a0'][i%4];sp.appendChild(e);}}
   const b=$('gcBanner');b.innerHTML=top===5?'<b>★★★★★</b><span>LEGENDARY</span>':top===4?'<b>★★★★</b><span>EPIC</span>':'';b.className=top>=4?'on r'+top:'';fanfare(top);});
  gAt(top===5?3000:top===4?2300:1900,()=>{ov.classList.remove('fly','flash');$('gcBanner').className='';
-  $('gcCards').innerHTML=out.map(o=>'<div class="gcd r'+o.s.r+(single?' big':'')+'">'+gCardHTML(o,single)+'</div>').join('');const cards=[...$('gcCards').children];
+  $('gcCards').innerHTML=out.map(o=>'<div class="gcd r'+o.s.r+(single?' big':'')+(o.isNew?' isnew':' dup')+'">'+gCardHTML(o,single)+'</div>').join('');const cards=[...$('gcCards').children];
   let t=250;cards.forEach((c,i)=>{const r=out[i].s.r;if(r===5){gAt(t,()=>c.classList.add('tease'));t+=650;}gAt(t,()=>{c.classList.add('open');if(r===5){fanfare(5);c.classList.add('burst');}else if(r===4)tone(1046,.08,'triangle',.05);else tone(784,.05,'square',.03);});t+=single?400:200;});
   gAt(t+200,()=>gDone(out,back));
   const sc=$('gcCards').querySelector('.gspin');if(sc){const s=out[0].s;let a=-2.4;const loop=()=>{a+=.025;try{skRender(s,a,sc,320,200);}catch(e){}GS.raf=requestAnimationFrame(loop);};loop();}});
  $('gcSkip').onclick=()=>{GS.tm.forEach(clearTimeout);GS.tm=[];ov.classList.remove('fly','flash','shake');$('gcBanner').className='';
-  if(!$('gcCards').children.length)$('gcCards').innerHTML=out.map(o=>'<div class="gcd r'+o.s.r+(single?' big':'')+'">'+gCardHTML(o,single)+'</div>').join('');
+  if(!$('gcCards').children.length)$('gcCards').innerHTML=out.map(o=>'<div class="gcd r'+o.s.r+(single?' big':'')+(o.isNew?' isnew':' dup')+'">'+gCardHTML(o,single)+'</div>').join('');
   [...$('gcCards').children].forEach(c=>c.classList.add('open','fast'));const sc=$('gcCards').querySelector('.gspin');if(sc&&!GS.raf){const s=out[0].s;let a=-2.4;const loop=()=>{a+=.025;try{skRender(s,a,sc,320,200);}catch(e){}GS.raf=requestAnimationFrame(loop);};loop();}gDone(out,back);};
  $('gcClose').onclick=()=>{gClear();ov.className='';renderHangar();crText();};}
 function gDone(out,back){$('gcSkip').style.display='none';$('gcClose').style.display='';const nb=out.find(o=>o.isNew&&o.s.k!=='flame'&&o.s.r>=4)||out.find(o=>o.isNew);
