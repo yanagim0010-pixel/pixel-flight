@@ -267,7 +267,7 @@ body.touch #hlpb{grid-column:1/-1}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v13.5</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v13.6</span></div>
 <div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><button id="kcb"></button><button id="apb"></button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="hlp" class="pk"><div class="pkb"><div class="pkh">HOW TO PLAY</div><div class="pks">操作方法</div>
@@ -1358,7 +1358,7 @@ function stopAllAudio(){JE=null;for(const n of LIVE){try{n.stop();}catch(e){}}LI
 // iOS：読み上げ（ナレーション）や着信などで AudioContext が interrupted / suspended になると効果音が止まる → 再開を試み続ける
 function acKick(){if(!AC||AC.state==='running'||AC.state==='closed')return;if(G.pause||document.hidden)return;try{const p=AC.resume();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
 ['pointerdown','touchstart','touchend','keydown','click'].forEach(t=>addEventListener(t,acKick,{passive:true,capture:true}));setInterval(acKick,700);
-function initAudio(){if(AC)return;try{try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}AC=new(window.AudioContext||window.webkitAudioContext)();AC.onstatechange=()=>{if(AC.state!=='running')setTimeout(acKick,60);};const sr=AC.sampleRate;
+function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();AC.onstatechange=()=>{if(AC.state!=='running')setTimeout(acKick,60);};const sr=AC.sampleRate;
  const comp=AC.createDynamicsCompressor();comp.threshold.value=-10;comp.knee.value=10;comp.ratio.value=4;comp.attack.value=.003;comp.release.value=.25;comp.connect(AC.destination);
  SLF=AC.createBiquadFilter();SLF.type='lowpass';SLF.frequency.value=20000;SLF.connect(comp);
  MS=AC.createGain();MS.gain.value=muted?0:VOL;MS.connect(SLF);
@@ -1671,7 +1671,8 @@ function spawnBoss(){const hp=CFG.bHp[0]+G.wave*CFG.bHp[1],e={type:'boss',a:rnd(
  e.p=[Math.cos(e.a)*HALF*.45,420,Math.sin(e.a)*HALF*.45];ebasis(e);E.push(e);}
 // ===== 無線ボイス：管制（SKY CONTROL）から自機（PIXEL ONE）への英語の指示 =====
 // 端末に入っている英語の音声合成（speechSynthesis）で読み上げ、前後に無線のノイズ音、画面上部に英語＋日本語の字幕を出す
-const RADIO={on:STORE.get('pixsky_radio')!=='0',q:[],cur:null,last:{},sub:null,voice:null,ok:('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined'};
+const IOSW=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1); // iOS は読み上げ中に効果音（WebAudio）が止められる
+const RADIO={mode:STORE.get('pixsky_rmode')||(STORE.get('pixsky_radio')==='0'?'off':IOSW?'fx':'voice'),get on(){return this.mode!=='off';},q:[],cur:null,last:{},sub:null,voice:null,ok:('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined'};
 function pickVoice(){if(!RADIO.ok)return null;let vs=[];try{vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));}catch(e){}if(!vs.length)return null;
  for(const n of['Google US English','Samantha','Daniel','Alex','Microsoft Guy','Microsoft David','Google UK English Male','Aaron','Fred']){const v=vs.find(v=>v.name.includes(n));if(v)return v;}
  return vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0];}
@@ -1679,13 +1680,23 @@ function pickVoice2(){if(!RADIO.ok)return null;let vs=[];try{vs=speechSynthesis.
  for(const n of['Daniel','Google UK English Male','Arthur','Rishi','Microsoft George','Microsoft Ryan','Oliver','Gordon','Fred','Aaron','Alex','Microsoft Guy','Microsoft David','Karen','Moira','Tessa'])
   {const v=vs.find(v=>v.name.includes(n));if(v)return v;}return vs.find(v=>v1&&v.lang!==v1.lang)||vs[0];}
 if(RADIO.ok){try{RADIO.voice=pickVoice();RADIO.voice2=pickVoice2();speechSynthesis.addEventListener?speechSynthesis.addEventListener('voiceschanged',()=>{RADIO.voice=pickVoice();RADIO.voice2=pickVoice2();}):(speechSynthesis.onvoiceschanged=()=>{RADIO.voice=pickVoice();RADIO.voice2=pickVoice2();});}catch(e){RADIO.ok=false;}}
-function radioUnlock(){if(!RADIO.ok)return;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(e){}}
+function radioUnlock(){if(!RADIO.ok||RADIO.mode!=='voice')return;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(e){}}
 function squelch(end){if(!on())return;const b=bus(.32,0,0);nz(end?.13:.09,.55,'bandpass',2400,1700,1.4,b);osc('square',end?1250:1650,end?850:1650,.05,.07,b);}
 function radio(key,en,ja,o={}){const cd=o.cd==null?6:o.cd,now=performance.now()/1000;if(!RADIO.on||G.state==='title')return;if(now-(RADIO.last[key]??-99)<cd)return;RADIO.last[key]=now;
  const it={en,ja,key,who:o.who||''};if(o.pri){RADIO.q=[it];if(RADIO.cur){RADIO.cur=null;try{speechSynthesis.cancel();}catch(e){}}}else{if(RADIO.q.length>=2)RADIO.q.shift();RADIO.q.push(it);}radioNext();}
+function rvoice(dur,who){if(!AC||!MS||muted||AC.state!=='running')return;const t0=AC.currentTime+.12,hp=AC.createBiquadFilter(),lp=AC.createBiquadFilter(),out=AC.createGain();
+ hp.type='highpass';hp.frequency.value=420;lp.type='lowpass';lp.frequency.value=2700;out.gain.value=.5;hp.connect(lp);lp.connect(out);out.connect(MS);
+ const base=who==='BANSHEE'?95:who?175:118;let t=t0;const end=t0+Math.min(dur,7)-.2;
+ const hs=AC.createBufferSource();hs.buffer=NB;hs.loop=true;const hf=AC.createBiquadFilter();hf.type='bandpass';hf.frequency.value=2200;hf.Q.value=.7;const hg=AC.createGain();hg.gain.setValueAtTime(0,t0);hg.gain.linearRampToValueAtTime(.05,t0+.05);hg.gain.setValueAtTime(.05,end);hg.gain.linearRampToValueAtTime(0,end+.08);hs.connect(hf);hf.connect(hg);hg.connect(out);hs.start(t0);hs.stop(end+.2);
+ let n=0;while(t<end){const L=rnd(.06,.15),o=AC.createOscillator(),f1=AC.createBiquadFilter(),f2=AC.createBiquadFilter(),g=AC.createGain(),v=[[300,2300],[700,1200],[500,1800],[350,900],[600,1000]][Math.random()*5|0];
+  o.type='sawtooth';const p=base*rnd(.88,1.22)*(1-.12*(n%7)/7);o.frequency.setValueAtTime(p,t);o.frequency.linearRampToValueAtTime(p*rnd(.85,1.08),t+L);
+  f1.type='bandpass';f1.frequency.value=v[0];f1.Q.value=4;f2.type='bandpass';f2.frequency.value=v[1];f2.Q.value=6;o.connect(f1);o.connect(f2);f1.connect(g);f2.connect(g);g.connect(hp);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(rnd(.55,.9),t+.015);g.gain.setValueAtTime(rnd(.4,.7),t+L*.7);g.gain.linearRampToValueAtTime(0,t+L);o.start(t);o.stop(t+L+.02);
+  t+=L+(Math.random()<.2?rnd(.1,.2):rnd(.015,.05));n++;}}
 function radioNext(){if(RADIO.cur||!RADIO.q.length||G.pause)return;const it=RADIO.q.shift();RADIO.cur=it;RADIO.lastSay=performance.now()/1000;const dur=Math.max(2.2,it.en.length*.072);const t0=performance.now()/1000;RADIO.sub={en:it.en,ja:it.ja,t0,end:0,who:it.who};
  squelch(0);let fin=false;const done=()=>{if(fin)return;fin=true;if(RADIO.cur===it){RADIO.cur=null;RADIO.lastEnd=performance.now()/1000;squelch(1);}const nw=performance.now()/1000,hold=Math.max(nw,t0+dur);if(RADIO.sub&&RADIO.sub.en===it.en&&!RADIO.sub.end)RADIO.sub.end=hold;setTimeout(radioNext,350+(hold-nw)*1000);}; // 声が出ない端末でも字幕は最低限表示
- if(RADIO.ok&&!muted){try{const u=new SpeechSynthesisUtterance(it.en);u.lang='en-US';const ace=it.who==='BANSHEE';if(ace&&RADIO.voice2){u.voice=RADIO.voice2;u.lang=RADIO.voice2.lang;}else if(RADIO.voice)u.voice=RADIO.voice;u.rate=ace?1.05:it.who?1.18:1.1;u.pitch=ace?.7:it.who?1.15:.85;u.volume=1;u.onend=done;u.onerror=done;
+ if(RADIO.mode==='fx'||!RADIO.ok){rvoice(dur,it.who);setTimeout(done,dur*1000);}
+ else if(!muted){try{const u=new SpeechSynthesisUtterance(it.en);u.lang='en-US';const ace=it.who==='BANSHEE';if(ace&&RADIO.voice2){u.voice=RADIO.voice2;u.lang=RADIO.voice2.lang;}else if(RADIO.voice)u.voice=RADIO.voice;u.rate=ace?1.05:it.who?1.18:1.1;u.pitch=ace?.7:it.who?1.15:.85;u.volume=1;u.onend=done;u.onerror=done;
    setTimeout(()=>{try{if(RADIO.cur===it)speechSynthesis.speak(u);}catch(e){done();}},150);setTimeout(done,(dur+4)*1000);}catch(e){setTimeout(done,dur*1000);}}
  else setTimeout(done,dur*1000);}
 function radioPause(p){if(!RADIO.ok)return;if(p){RADIO.q=[];RADIO.cur=null;try{speechSynthesis.cancel();}catch(e){}if(RADIO.sub&&!RADIO.sub.end)RADIO.sub.end=performance.now()/1000;}}
@@ -1790,8 +1801,8 @@ function radioHud(){const s=RADIO.sub;if(!s||G.state==='title')return;const now=
  w=Math.min(VW-20,Math.max(210,s.en.length*6.2+24)),x0=VW/2-w/2;hx.globalAlpha=a*.85;hx.fillStyle='rgba(4,18,26,.72)';hx.fillRect(x0,y-12,w,33);hx.fillStyle='#4f8';hx.fillRect(x0,y-12,3,33);hx.globalAlpha=a;
  T(((now*3|0)%2&&!s.end?'● ':'○ ')+(s.who||'SKY CONTROL'),x0+8,y-3,s.who?'#9cf':'#7f9',8,'left');
  T(s.en.slice(0,Math.min(s.en.length,Math.floor((now-s.t0)*24)+1)),VW/2,y+7,'#e8fff0',10,'center');T(s.ja,VW/2,y+17,'#9cb',8,'center');hx.globalAlpha=1;}
-function refreshRadioBtn(){const b=$('rdo');if(b)b.textContent='📻 無線ボイス: '+(RADIO.on?'ON':'OFF')+(RADIO.ok?'':'（この端末は字幕のみ）');}
-function toggleRadio(){RADIO.on=!RADIO.on;STORE.set('pixsky_radio',RADIO.on?'1':'0');if(!RADIO.on)radioStop();refreshRadioBtn();if(G.state==='play')msg('',RADIO.on?'RADIO ON':'RADIO OFF',1);}
+function refreshRadioBtn(){const b=$('rdo');if(!b)return;const m=RADIO.ok?RADIO.mode:RADIO.mode==='voice'?'fx':RADIO.mode;b.innerHTML='📻 無線: '+(m==='voice'?'音声読み上げ':m==='fx'?'無線音＋字幕':'OFF')+(m==='voice'&&IOSW?'<br><small style="font-size:9px;color:#fa8">※iPhoneは読み上げ中に効果音が止まります</small>':'');}
+function toggleRadio(){const L=RADIO.ok?['fx','voice','off']:['fx','off'];RADIO.mode=L[(L.indexOf(RADIO.mode)+1)%L.length];STORE.set('pixsky_rmode',RADIO.mode);STORE.set('pixsky_radio',RADIO.on?'1':'0');if(RADIO.mode!=='voice')try{speechSynthesis.cancel();}catch(e){}if(!RADIO.on)radioStop();refreshRadioBtn();if(G.state==='play')msg('',RADIO.mode==='voice'?'RADIO: VOICE':RADIO.mode==='fx'?'RADIO: FX＋字幕':'RADIO OFF',1);}
 function nextWave(){G.wave++;const w=G.wave;for(let i=0,n=ST.on?Math.ceil(CFG.fighters(w)*1.5):CFG.fighters(w);i<n;i++)spawnFighter();for(let i=0;i<CFG.turrets(w);i++)spawnTurret();
  const boss=w%3===0;if(boss)spawnBoss();if(w>=CFG.fleetFrom&&w%CFG.bsEvery===0)spawnFleet();else if(w%CFG.bsEvery===0)spawnBattleship();else if(w%CFG.cvEvery===0)spawnCarrier();msg('WAVE '+w,boss?'⚠ FORTRESS APPROACHING':'ENEMY '+E.filter(e=>e.type!=='weak').length+' UNITS',3);SFX.wave();if(w>1)radioWave();}
 function msg(a,b='',t=2.5){G.msg=a;G.sub=b;G.msgT=t;}
