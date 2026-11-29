@@ -267,7 +267,7 @@ body.touch #hlpb{grid-column:1/-1}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v13.4</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v13.5</span></div>
 <div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><button id="kcb"></button><button id="apb"></button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="hlp" class="pk"><div class="pkb"><div class="pkh">HOW TO PLAY</div><div class="pks">操作方法</div>
@@ -1355,7 +1355,10 @@ function mkPan(){if(AC.createStereoPanner){const p=AC.createStereoPanner();retur
  const g=AC.createGain();return{in:g,out:g,set:()=>{}};}
 const LIVE=new Set();
 function stopAllAudio(){JE=null;for(const n of LIVE){try{n.stop();}catch(e){}}LIVE.clear();VO.n=0;radioStop();for(const q of G.sq)q.fn=()=>{};MSL=MSL.filter(m=>!m.en);G.alertT=9;} // メニューに戻ったら鳴っている音をすべて止める
-function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();const sr=AC.sampleRate;
+// iOS：読み上げ（ナレーション）や着信などで AudioContext が interrupted / suspended になると効果音が止まる → 再開を試み続ける
+function acKick(){if(!AC||AC.state==='running'||AC.state==='closed')return;if(G.pause||document.hidden)return;try{const p=AC.resume();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+['pointerdown','touchstart','touchend','keydown','click'].forEach(t=>addEventListener(t,acKick,{passive:true,capture:true}));setInterval(acKick,700);
+function initAudio(){if(AC)return;try{try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}AC=new(window.AudioContext||window.webkitAudioContext)();AC.onstatechange=()=>{if(AC.state!=='running')setTimeout(acKick,60);};const sr=AC.sampleRate;
  const comp=AC.createDynamicsCompressor();comp.threshold.value=-10;comp.knee.value=10;comp.ratio.value=4;comp.attack.value=.003;comp.release.value=.25;comp.connect(AC.destination);
  SLF=AC.createBiquadFilter();SLF.type='lowpass';SLF.frequency.value=20000;SLF.connect(comp);
  MS=AC.createGain();MS.gain.value=muted?0:VOL;MS.connect(SLF);
@@ -2944,7 +2947,7 @@ function nvMenu(){if(!NAV.pick||!nvOwn((NVP.find(p=>p.k===NAV.pick)||{}).id))NAV
   const se=$('nvSkS');if(NAV.skinSel==='def')se.value='def';se.onchange=()=>{NAV.skinSel=se.value;};}else{$('nvSk').innerHTML='<div style="font-size:9px;color:#678">初回クリア後、ここでスキン変更ができるようになります</div>';NAV.skinSel='';}
  $('nvGo').disabled=!NAV.pick;}
 
-function start(){G.rtb=0;duelRestore();FLR=[];G.wallFire=null;FORT.on=false;FORT.st='';G.safeT=0;TY.pend=[];TY.bolts=[];TY.fl=0;TY.zone=0;G.intro=null;INTRO=null;WRK=[];PWK=null;LIGHTS=[];{const wm=G.mode==='naval'?'ocean':(G.mode==='duel'||G.mode==='tut')?'island':G.mode==='fort'?(MAPDEF[G.map].night?'islandN':'island'):G.map;if(G.mode!=='adv'&&CURMAP!==wm&&!ADV.on)setMap(wm);}if(G.mode!=='adv')advExit();else advEnter();$('brief').classList.remove('show');gyCalib();setTimeout(bakeAll,0);$('hg').classList.remove('show');$('go').blur();$('pz').style.display='none';initAudio();if(AC&&AC.state==='suspended')AC.resume();$('ov').classList.remove('show');goFull();tcReset();radioStop();radioUnlock();reset();
+function start(){G.rtb=0;duelRestore();FLR=[];G.wallFire=null;FORT.on=false;FORT.st='';G.safeT=0;TY.pend=[];TY.bolts=[];TY.fl=0;TY.zone=0;G.intro=null;INTRO=null;WRK=[];PWK=null;LIGHTS=[];{const wm=G.mode==='naval'?'ocean':(G.mode==='duel'||G.mode==='tut')?'island':G.mode==='fort'?(MAPDEF[G.map].night?'islandN':'island'):G.map;if(G.mode!=='adv'&&CURMAP!==wm&&!ADV.on)setMap(wm);}if(G.mode!=='adv')advExit();else advEnter();$('brief').classList.remove('show');gyCalib();setTimeout(bakeAll,0);$('hg').classList.remove('show');$('go').blur();$('pz').style.display='none';initAudio();if(AC&&AC.state!=='running')acKick();$('ov').classList.remove('show');goFull();tcReset();radioStop();radioUnlock();reset();
  if(G.mode==='normal'||G.mode==='sd'||G.mode==='adv'||G.mode==='fort'||G.mode==='free')introStart();
  if(G.mode==='free')radio('start',ST.on?"Sky Control to Pixel One. Twenty kilometres up, the sky turns black. No hostiles. Enjoy the view.":"Sky Control to Pixel One. No hostiles in the area. Enjoy the flight.",ST.on?'管制よりピクセル1へ。高度2万メートル、空が黒くなる場所だ。敵影なし。景色を楽しめ。':'管制よりピクセル1へ。周辺に敵影なし。空を楽しんでこい。',{pri:1,cd:0});else if(ST.on&&G.mode!=='tut'&&G.mode!=='adv'&&G.mode!=='duel')radio('start',"Sky Control to Pixel One. You're at the edge of space. Enemy numbers are heavy, but you won't be alone up there.",'管制よりピクセル1へ。ここは宇宙の入口だ。敵の数は多いが、今回は一人じゃない。',{pri:1,cd:0});else if(G.mode!=='tut'&&G.mode!=='adv'&&G.mode!=='duel'&&G.mode!=='naval')radio('start',G.mode==='sd'?"Sky Control to Pixel One. Hostiles are endless. Stay alive.":"Sky Control to Pixel One. Weapons free. Good hunting.",G.mode==='sd'?'管制よりピクセル1へ。敵は途切れない。生き残れ。':'管制よりピクセル1へ。兵装使用許可。健闘を祈る。',{pri:1,cd:0});if(G.mode==='normal')radioWave();G.tipT=G.mode==='tut'||G.mode==='adv'?0:G.time+(TOUCH?8:10);G.pause=false;G.ts=1;}
 // ===== 空母・戦艦の撃沈演出：中央で真っ二つに折れて炎上し、ゆっくり沈んで消える =====
@@ -3533,7 +3536,7 @@ function renderHangar(){$('hgcr').innerHTML=(DBG?'<span style="color:#ff3d6e">DE
  else h='<div class="dkcard" style="border-left-color:#8cf">'+exRow().replace('class="row" style="border-top:2px solid #4af"','')+'</div>';
  if(DBG)h='<div style="margin-bottom:8px"><button class="allb" data-all="max">ALL MAX</button> <button class="allb" data-all="0">ALL OFF</button></div>'+h;
  $('hgl').innerHTML=h;
- const fx=big=>{saveUp();initAudio();if(AC&&AC.state==='suspended')AC.resume();if(big)SFX.wave();else tone(880,.06,'square',.05);renderHangar();crText();};
+ const fx=big=>{saveUp();initAudio();if(AC&&AC.state!=='running')acKick();if(big)SFX.wave();else tone(880,.06,'square',.05);renderHangar();crText();};
  $('dkTabs').querySelectorAll('.dkt').forEach(b=>b.onclick=()=>{DK.sel=b.dataset.t;tone(660,.04,'square',.04);renderHangar();});
  $('hgl').querySelectorAll('.dkbuy').forEach(b=>b.onclick=()=>openConf(UPG.find(x=>x.id===b.dataset.u)));
  $('hgl').querySelectorAll('.cpb').forEach(b=>b.onclick=()=>{if(b.classList.contains('dis')){tone(220,.08,'square',.05);askBox('LOCKED','<div class="nm">🔒 迷彩カラー</div><div class="ds" style="text-align:center">機体フレームを <b style="color:#ffd23f">Lv3（OBSIDIAN）</b> に切り替えると選べます。</div>','OK',()=>{});$('dkcNo').style.display='none';return;}if(b.classList.contains('lk')){tone(220,.08,'square',.05);askBox('LOCKED','<div class="nm">🔒 エース機《BANSHEE》スキン</div><div class="ds" style="text-align:center">ミッション <b style="color:#ffd23f">⚔ VS ACE</b> で敵エース《BANSHEE》に勝つと解放されます。</div>','OK',()=>{});$('dkcNo').style.display='none';return;}STORE.set('pixsky_camo',b.dataset.c);fx(b.dataset.c==='ace');});
