@@ -265,7 +265,7 @@ body.touch #hlpb{grid-column:1/-1}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v12.5</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v12.6</span></div>
 <div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><button id="kcb"></button><button id="apb"></button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="hlp" class="pk"><div class="pkb"><div class="pkh">HOW TO PLAY</div><div class="pks">操作方法</div>
@@ -3072,7 +3072,7 @@ function exRow(){const ok=exUnlocked(),c=UPG.filter(u=>UO[u.id]>=u.cost.length).
   +'</div><p>漏斗型ユニットを3機射出。直線移動を繰り返して敵に近づき、停止してビームで攻撃。停止中はその場から動かない。倒したら次の敵へ。6機撃墜か20秒で消える。1出撃3回（30秒で1回分回復）、同時に最大30機（覚醒中は回数無制限）。PC：B キー／スマホ：ファンネル ボタン</p></div></div>';}
 // ===== HANGAR（ドック）：3Dの機体を眺めながら各項目を強化 =====
 const DK={zoom:1,pts:new Map(),on:false,yaw:.7,pitch:.2,drag:null,idle:0,sel:'frame',fx:0,t:0,conf:null,ovWas:false};
-const dkTabs=()=>[...UPG.map(u=>({id:u.id,tag:u.tag})),{id:'ex',tag:'EX'},{id:'skin',tag:'SKIN'},{id:'gacha',tag:'🎰 GACHA'}];
+const dkTabs=()=>[...UPG.map(u=>({id:u.id,tag:u.tag})),{id:'ex',tag:'EX'},{id:'skin',tag:'SKIN'},{id:'gacha',tag:gachaOpen()?'🎰 GACHA':'🔒 GACHA'}];
 function renderHangar(){$('hgcr').innerHTML=(DBG?'<span style="color:#ff3d6e">DEBUG </span>':'')+'<b>'+CR+'</b> CR';
  if(!dkTabs().some(t=>t.id===DK.sel))DK.sel=UPG[0].id;
  $('dkTabs').innerHTML=dkTabs().map(t=>{const u=UPG.find(x=>x.id===t.id);let pips='',nw='';
@@ -3401,7 +3401,7 @@ function skVis(s,cls){const t=skThumb(s);return t?'<i class="sw th '+(cls||'')+'
 const skBg=s=>'background:radial-gradient(ellipse at 50% 60%,'+({3:'#24406a',4:'#3d2466',5:'#5a4310'})[s.r]+',#0b0f1c 75%)';
 // ---- ガチャ本体 ----
 function gRoll(guar){let r=Math.random()*100,rr=r<SKR[5].w?5:r<SKR[5].w+SKR[4].w?4:3;if(guar&&rr<4)rr=4;const pool=SKINS.filter(s=>s.r===rr);return pool[Math.random()*pool.length|0];}
-function gPull(n){const cost=n===10?GC10:GC1;if(!DBG&&CR<cost){tone(220,.08,'square',.05);askBox('NOT ENOUGH CR','<div class="ds" style="text-align:center">クレジットが足りません（あと <b style="color:#ffd23f">'+(cost-CR)+'</b> CR）。<br>出撃してクレジットを稼ごう。</div>','OK',()=>{});$('dkcNo').style.display='none';return;}
+function gPull(n){if(!gachaOpen())return;const cost=n===10?GC10:GC1;if(!DBG&&CR<cost){tone(220,.08,'square',.05);askBox('NOT ENOUGH CR','<div class="ds" style="text-align:center">クレジットが足りません（あと <b style="color:#ffd23f">'+(cost-CR)+'</b> CR）。<br>出撃してクレジットを稼ごう。</div>','OK',()=>{});$('dkcNo').style.display='none';return;}
  if(!DBG)CR-=cost;const res=[];for(let i=0;i<n;i++)res.push(gRoll(n===10&&i===9&&!res.some(x=>x.r>=4)));let back=0;
  const out=res.map(s=>{const isNew=!SKD.own[s.id];SKD.own[s.id]=(SKD.own[s.id]||0)+1;if(!isNew)back+=SKR[s.r].dup;return{s,isNew};});CR+=back;skSave();saveUp();gShow(out,back);}
 function skSw(s){const g=c=>'rgb('+c.map(v=>Math.min(255,v*255|0))+')';
@@ -3435,7 +3435,8 @@ function gShow(out,back){gClear();const top=Math.max(...out.map(o=>o.s.r)),ov=$(
 function gDone(out,back){$('gcSkip').style.display='none';$('gcClose').style.display='';const nb=out.find(o=>o.isNew&&o.s.k!=='flame'&&o.s.r>=4)||out.find(o=>o.isNew);
  $('gcSum').innerHTML=(back?'被り分 <b>+'+back+' CR</b>　':'')+'所持 '+CR+' CR'+(nb?'　<button id="gcEq">「'+nb.s.n+'」を装備</button>':'');
  if(nb)$('gcEq').onclick=()=>{SKD.eq[nb.s.k]=nb.s.id;skSave();tone(880,.06,'square',.05);$('gcEq').textContent='装備しました ✔';$('gcEq').disabled=true;};}
-function gachaCard(){const p5=SKINS.filter(s=>s.r===5);return '<div class="dkcard gcc"><h3>🎰 SKY GALLERY<small>機体スキン・装飾品ガチャ</small></h3>'
+const gachaOpen=()=>DBG||(UO.frame||0)>=UPG.find(u=>u.id==='frame').lv.length; // ガチャは基本性能（機体フレーム）をMAXにすると解放
+function gachaCard(){if(!gachaOpen()){const fl=UPG.find(u=>u.id==='frame').lv.length;return '<div class="dkcard gcc"><h3>🔒 SKY GALLERY<small>機体スキン・装飾品ガチャ</small></h3><div class="ds" style="text-align:center;margin:14px 0;line-height:1.7">「<b>基本性能</b>」を <b style="color:#ffd23f">Lv'+fl+'（MAX）</b> まで強化すると解放されます。<br>現在 Lv'+(UO.frame||0)+' / '+fl+'</div><button class="gbtn gof" id="goFrame" style="width:100%">基本性能の強化へ ▶</button></div>';}const p5=SKINS.filter(s=>s.r===5);return '<div class="dkcard gcc"><h3>🎰 SKY GALLERY<small>機体スキン・装飾品ガチャ</small></h3>'
  +'<div class="gr"><span style="color:'+SKR[5].c+'">★★★★★ 4%</span><span style="color:'+SKR[4].c+'">★★★★ 21%</span><span style="color:'+SKR[3].c+'">★★★ 75%</span></div>'
  +'<div class="gbs"><button class="gbtn" data-n="1">1回<b>'+GC1.toLocaleString()+' CR</b></button><button class="gbtn g10" data-n="10">10連<b>'+GC10.toLocaleString()+' CR</b><small>★4以上 1つ確定</small></button></div>'
  +'<div class="ch5">★5 ラインナップ</div><div class="gpu">'+p5.map(s=>'<div class="gp">'+skVis(s)+'<b>'+s.n+'</b><small>'+(s.d||'')+'</small></div>').join('')+'</div>'
@@ -3446,7 +3447,7 @@ function skinCard(){const own=SKINS.filter(s=>SKD.own[s.id]).length;let h='<div 
   +L.map(s=>{const o=SKD.own[s.id]||DBG;return '<button class="skb r'+s.r+(o?'':' lk')+(SKD.eq[k]===s.id&&o?' on':'')+'" data-k="'+k+'" data-id="'+s.id+'">'+(o?skVis(s):'<i class="sw" style="background:#151821">?</i>')+'<em style="color:'+SKR[s.r].c+'">'+stars(s.r)+'</em><b>'+(o?s.n:'？？？')+'</b></button>';}).join('')+'</div></div>';}
  const b=skinBody();if(b&&b.se)h+='<div class="sub" style="color:#ffd23f">★5 専用サウンド：'+({delta:'甲高いターボジェット',paper:'風切り音のみ',ufo:'不思議な電子音',prop:'レシプロエンジン・機銃',stealth:'静粛エンジン',spirit:'重低音のエンジン',t4:'軽やかなターボファン',tomcat:'太く荒々しいターボファン'})[b.se]+'</div>';
  return h+'<div class="sub">機体スキンは迷彩・BANSHEE スキンより優先して表示されます。もう一度押すか「デフォルト」で外せます</div></div>';}
-function skinBind(){$('hgl').querySelectorAll('.gbtn').forEach(b=>b.onclick=()=>{initAudio();gPull(+b.dataset.n);});
+function skinBind(){$('hgl').querySelectorAll('.gbtn:not(.gof)').forEach(b=>b.onclick=()=>{initAudio();gPull(+b.dataset.n);});const gf=$('goFrame');if(gf)gf.onclick=()=>{DK.sel='frame';renderHangar();};
  $('hgl').querySelectorAll('.skb').forEach(b=>b.onclick=()=>{const k=b.dataset.k,id=b.dataset.id;if(id==='banshee'){if(!duelWon()){tone(220,.08,'square',.05);askBox('LOCKED','<div class="nm">🔒 《BANSHEE》</div><div class="ds" style="text-align:center">ミッション <b>VS ACE</b> で敵エース《BANSHEE》に勝つと解放されます。</div>','OK',()=>{});$('dkcNo').style.display='none';return;}
    const on=!skinBody()&&aceSkin();SKD.eq.body=null;STORE.set('pixsky_camo',on?'0':'ace');skSave();initAudio();tone(880,.06,'square',.05);DK.fx=1;renderHangar();return;}
   if(b.classList.contains('lk')){tone(220,.08,'square',.05);return;}if(k==='body'&&!id&&aceSkin())STORE.set('pixsky_camo','0');SKD.eq[k]=(id&&SKD.eq[k]!==id)?id:null;skSave();initAudio();tone(880,.06,'square',.05);DK.fx=1;renderHangar();});}
