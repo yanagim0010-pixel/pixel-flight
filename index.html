@@ -267,7 +267,7 @@ body.touch #hlpb{grid-column:1/-1}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v14.7</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v14.8</span></div>
 <div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><button id="kcb"></button><button id="apb"></button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="hlp" class="pk"><div class="pkb"><div class="pkh">HOW TO PLAY</div><div class="pks">操作方法</div>
@@ -1690,7 +1690,7 @@ const NVJPT={nvin:'機動部隊司令部より攻撃隊へ。敵機動部隊は�
  wd:'攻撃やめ！ 全機、ただちに母艦へ帰投せよ！',land:'隊長機、着艦を許可す。着艦せよ。',
  bravo:'第二小隊、敵の弾幕熾烈なり！ もはや、これまで…！',r:'補給完了。敵艦隊は移動せり。ただちに再索敵に移れ。',
  fb:'皇国の興廃この一戦にあり。各員一層奮励努力せよ！ 全艦全機、突撃せよ！',
- eatk:'敵機、艦隊に急降下中！ ただちに撃ち落とせ！',ecv:'敵空母撃沈！ 敵機の帰る母艦はもはや無し！',ebb:'敵戦艦、轟沈！ 大戦果なり！',
+ reinf:'第三小隊、只今到着！ 雷撃にて攻撃に加わる！',eatk:'敵機、艦隊に急降下中！ ただちに撃ち落とせ！',ecv:'敵空母撃沈！ 敵機の帰る母艦はもはや無し！',ebb:'敵戦艦、轟沈！ 大戦果なり！',
  dhit:'直撃！ 敵艦に命中せり！ 大打撃なり！',thit:'魚雷命中！ 敵艦の速力、低下せり！',
  winfly:'艦隊より隊長機へ。見事なり。凱旋されたし。',win:'敵艦隊、全滅！ 一隻残らず撃沈せり！ 我が方の大勝利なり！',lose:'旗艦、沈没す…。全機に告ぐ、作戦は失敗なり。',
  pull:'機首を上げよ！ 海面に突っ込むぞ！',oob:'隊長、作戦空域を出たり！ 引き返されたし！',edge:'隊長、作戦空域の端なり。旋回して戻られよ。',
@@ -2045,7 +2045,7 @@ function upPlayer(dt){const inv=G.inv?-1:1;
   if(!ty)ty=mx*.25;}
  if(TUT.on&&TUT.di){tp=TUT.di.p;tr=TUT.di.r;ty=0;} // チュートリアルのデモ操縦
  else if(TUT.on&&TUT.hold&&Math.abs(bankA())>.3){const tb=Math.sign(bankA())*1.45;tr=clamp((tb-bankA())*1.6,-1,1);} // 引き起こし練習中は傾きを自動で保つ
- if(G.kc){const gh=P.p[1]-ground(P.p[0],P.p[2]);tp=gh<160||P.f[1]<-.25?.7:(P.f[1]>.35?-.4:0);tr=lvl();ty=0;P.inv=Math.max(P.inv,.6);}
+ if(G.kc){const gh=P.p[1]-ground(P.p[0],P.p[2]);tp=G.mode==='naval'?(gh<12||P.f[1]<-.03?.4:P.f[1]>.04?-.4:0):gh<160||P.f[1]<-.25?.7:(P.f[1]>.35?-.4:0);tr=lvl();ty=0;P.inv=Math.max(P.inv,.6);}
  const k=Math.min(1,dt*7);P.cp+=(tp-P.cp)*k;P.cr+=(tr-P.cr)*k;P.cy+=(ty-P.cy)*k;
  if(P.man&&P.man.type==='tonbo'){const m=P.man;m.t+=dt;const k=clamp(m.t/m.dur,0,1),sm=k*k*(3-2*k),e=m.e&&!m.e.dead?m.e:null;
   // とんぼがえり：上へ宙返りしながら、後ろの敵の真後ろ（敵の進行方向の後方）へ回り込む
@@ -2076,7 +2076,7 @@ function upPlayer(dt){const inv=G.inv?-1:1;
  if((G.kc||G.safeT>0)&&OBST()&&P.alive){const L=Math.max(240,P.spd*1.7);if(clearDist(P.p,P.f,L)<L){const d=avoidDir({f:P.f,p:P.p},P.f,L);P.f=norm(rotTo(P.f,d,3*dt));P.u=norm(sub(P.u,mul(P.f,dot(P.u,P.f))));P.r=norm(cross(P.f,P.u));}
   if(areaR(P.p)>HALF*1.02){P.f=norm(rotTo(P.f,norm([-P.p[0],P.f[1],-P.p[2]]),1.5*dt));P.u=norm(sub(UP,mul(P.f,dot(UP,P.f))));P.r=norm(cross(P.f,P.u));}} // ムービー中・直後は自動で障害物と壁を避ける
  if((FI.on||ST.on)&&P.p[1]<90){const k=clamp((90-P.p[1])/60,0,1);P.f=norm(rotTo(P.f,norm([P.f[0],.5,P.f[2]]),(1+3*k)*dt));P.u=norm(sub(UP,mul(P.f,dot(UP,P.f))));P.r=norm(cross(P.f,P.u));if(P.p[1]<40)P.p[1]+=(40-P.p[1])*Math.min(1,dt*4);if(ST.on)radio('stfloor',"Pull up, Pixel One! You're dropping below the operating ceiling!",'機首を上げろ、ピクセル1！作戦高度を割り込むぞ！',{pri:1,cd:8});else radio('cloudsea',"Pull up! You're sinking into the sea of clouds!",'機首を上げろ！雲海に呑まれるぞ！',{pri:1,cd:8});} // 雲海には落ちない（自動で引き起こす）
- if(P.p[1]<ground(P.p[0],P.p[2])+1.8||slabHit(P.p,1.5)){if(G.kc||G.safeT>0){P.p=madd(P.p,P.f,-P.spd*dt*2);P.p[1]=Math.max(P.p[1]+6,ground(P.p[0],P.p[2])+8);P.f=norm(add(P.f,[0,.8,0]));P.u=norm(sub(UP,mul(P.f,dot(UP,P.f))));P.r=norm(cross(P.f,P.u));}else{P.inv=0;P.crashHit=true;hurtP(999);return;}}
+ if(P.p[1]<ground(P.p[0],P.p[2])+1.8||slabHit(P.p,1.5)){if(G.mode==='naval'&&(G.kc||G.safeT>0)){P.p[1]=ground(P.p[0],P.p[2])+6;P.f=norm([P.f[0],Math.max(P.f[1],.03),P.f[2]]);P.u=norm(sub(UP,mul(P.f,dot(UP,P.f))));P.r=norm(cross(P.f,P.u));}else if(G.kc||G.safeT>0){P.p=madd(P.p,P.f,-P.spd*dt*2);P.p[1]=Math.max(P.p[1]+6,ground(P.p[0],P.p[2])+8);P.f=norm(add(P.f,[0,.8,0]));P.u=norm(sub(UP,mul(P.f,dot(UP,P.f))));P.r=norm(cross(P.f,P.u));}else{P.inv=0;P.crashHit=true;hurtP(999);return;}}
  {const hr=areaR(P.p);P.oob=hr>HALF*1.15;if(P.oob){P.oobT+=dt;P.auto=true;}else P.oobT=0;if(P.auto&&hr<HALF*.95)P.auto=false;} // エリア外：ダメージなし・自動操縦で中心へ
  P.gunT-=dt;P.heat=Math.max(0,P.heat-dt*(G.mode==='naval'?.56:.42));if(P.over&&P.heat<.3)P.over=false;
  if(!G.kc&&(K.Space||K.KeyJ||K.M0||TC.fire)&&!P.over&&P.gunT<=0&&!navNoAtk()){P.gunT=1/(UV.gunRate()*(G.mode==='naval'?1.18:1));if(P.od<=0){P.heat+=UV.gunHeat();if(P.heat>=1){P.heat=1;P.over=true;}}P.gs*=-1;
@@ -2781,11 +2781,11 @@ function nvFT(a,dt){if(a.team==='a'){a.flash=Math.max(0,a.flash-dt*6);}const foe
  if(a.form){const L=a.form.lead;if(!nvAlive(L))a.form=null;else{const o=a.form.o,tp=add(add(add(L.p,mul(L.r,o[0])),mul(L.u||UP,o[1])),mul(L.f,o[2])),d=sub(tp,a.p),dl=len(d);
    want=norm(add(mul(L.f,1.3),mul(d,1/Math.max(35,dl))));spdT=clamp((L.spd||80)+dot(d,L.f)*.5,45,200);a.tgt=null;}}
  if(!want&&a.role==='tor'){const s=a.ts;if(!s||s.dead||NAV.ph==='fb'){a.role='cap';}else{a.torT=(a.torT||0)+dt;const side=norm([s.f[2],0,-s.f[0]]),sg=dot(sub(a.p,s.p),side)>0?1:-1;
-   if(a.as!=='run'){const P1=add(add(madd(s.p,s.f,s.spd*14),mul(side,sg*650)),[0,0,0]);P1[1]=55;want=norm(sub(P1,a.p));spdT=95;if(Math.hypot(P1[0]-a.p[0],P1[2]-a.p[2])<170)a.as='run';}
+   if(a.as!=='run'){const P1=add(add(madd(s.p,s.f,s.spd*14),mul(side,sg*650)),[0,0,0]);P1[1]=55;want=norm(sub(P1,a.p));spdT=95;if(Math.hypot(P1[0]-a.p[0],P1[2]-a.p[2])<300||Math.hypot(s.p[0]-a.p[0],s.p[2]-a.p[2])<1000)a.as='run';}
    else{const ic=nvIntc(a.p,s,NVTS)||{h:norm([s.p[0]-a.p[0],0,s.p[2]-a.p[2]])};want=norm([ic.h[0],(48-a.p[1])/120,ic.h[2]]);spdT=88;
-    const dh=Math.hypot(s.p[0]-a.p[0],s.p[2]-a.p[2]);if(dh<760&&dot(norm([a.f[0],0,a.f[2]]),ic.h)>.96){const e=rnd(-.07,.07),h=[ic.h[0]*Math.cos(e)-ic.h[2]*Math.sin(e),0,ic.h[0]*Math.sin(e)+ic.h[2]*Math.cos(e)];
+    const dh=Math.hypot(s.p[0]-a.p[0],s.p[2]-a.p[2]);if(dh<850&&dot(norm([a.f[0],0,a.f[2]]),ic.h)>.5){const e=rnd(-.07,.07),h=[ic.h[0]*Math.cos(e)-ic.h[2]*Math.sin(e),0,ic.h[0]*Math.sin(e)+ic.h[2]*Math.cos(e)];
      NAV.TP.push({mode:'drop',p:madd(a.p,a.u,-1.5),v:add(mul(h,a.spd*.8),[0,-3,0]),team:a.team,src:'a',dmg:50,t:0});a.role='cap';a.as='';if(a.call&&Math.random()<.6)radio('tor_'+a.call,a.callE+", torpedo away!",a.call+'、魚雷投下！',{cd:6});}}
-   if(a.torT>40){a.role='cap';a.as='';}}}
+   if(a.torT>50){a.role='cap';a.as='';}}}
  if(!want&&a.role==='atk'){if(!a.ts||a.ts.dead){a.ts=nvPickShip(a);a.as='in';}const s=a.ts;if(s){const sp=add(s.p,[0,8,0]),dh=Math.hypot(sp[0]-a.p[0],sp[2]-a.p[2]);
    if(a.as==='in'){want=norm(sub([sp[0],270,sp[2]],a.p));spdT=a.team==='e'?80:95;if(dh<720)a.as='dive';}
    else if(a.as==='dive'){want=norm(sub(madd(sp,s.f,s.spd*2),a.p));spdT=a.team==='e'?98:118;if(dist(a.p,sp)<260||a.p[1]<140){a.as='out';a.outT=7;
@@ -2803,7 +2803,7 @@ function nvFT(a,dt){if(a.team==='a'){a.flash=Math.max(0,a.flash-dt*6);}const foe
  if(a.hp<a.max*.5&&Math.random()<dt*14)part(a.p,[0,3,0],rnd(1,1.6),.8,[.2,.2,.21],0,-2,2.2,0,0,.5);}
 function nvFDmg(a,d,src){if(!nvAlive(a)||a===P)return;if(a.wid&&a.wid[0]==='A'&&src!=='crash'&&NAV.ph!=='fb')d*=.35;if(a.doom&&!NAV.doomed&&src!=='crash')d*=.4;a.hp-=d;a.flash=1;if(a.hp<=0)navFDie(a,src);}
 function navFDie(a,src){if(a._cnt)return;a._cnt=1;a.dead=true;
- if(a.team==='e')NAV.eKill++;else{NAV.aLost++;if(a.call){const w=NAV.wing.find(q=>q.id===a.wid);if(w)w.alive=0;if(!a.doomQuiet)radio('down_'+a.wid,a.callE+" is hit! I'm going down!",a.call+'、被弾！ 墜ちる！',{pri:1,cd:0});}}
+ if(a.team==='e')NAV.eKill++;else{if(!a.rf)NAV.aLost++;if(a.call){const w=NAV.wing.find(q=>q.id===a.wid);if(w)w.alive=0;if(!a.doomQuiet)radio('down_'+a.wid,a.callE+" is hit! I'm going down!",a.call+'、被弾！ 墜ちる！',{pri:1,cd:0});}}
  if(src!=='p'){explode(a.p,1.1);NAV.FL.push({p:a.p.slice(),v:mul(a.f,a.spd*.7),f:a.f.slice(),r:a.r.slice(),u:a.u.slice(),kind:a.kind,t:0,sp:rnd(-3,3)});}}
 // ---- ダメージ・撃沈 ----
 function navHurt(s,d,src,p){if(s.dead)return;s.hp-=d;s.flash=1;if(p)sparks(p,[1,.8,.4],4);
@@ -2875,7 +2875,7 @@ function navDraw(){if(!NAV.on||!NAV.S)return;
  for(const b of NAV.NB){const d=norm(b.v),c=b.team==='a'?[1,.95,.5]:[1,.45,.4];bcube(b.p,.45,c,1);bcube(madd(b.p,d,-2.4),.3,c,1);}
  nvHookDraw();navWakeDraw();}
 // ---- フェーズ進行 ----
-function nvWingSpawn(withB){NAV.AF=NAV.AF.filter(a=>!a.wid);let i=0;for(const w of NAV.wing){if(!w.alive||(w.sec==='B'&&!withB))continue;
+function nvWingSpawn(withB){NAV.AF=[];let i=0;for(const w of NAV.wing){if(!w.alive||(w.sec==='B'&&!withB))continue;
  const p=add(add(add(P.p,mul(P.r,w.o[0])),mul(P.u,w.o[1])),mul(P.f,w.o[2])),a=nvMkF('a',nvKind('a',i++),p,P.f,{wid:w.id,call:w.ja,callE:w.en,form:{lead:P,o:w.o},hp:w.sec==='A'?16:12,max:w.sec==='A'?16:12,doom:w.sec==='B'?1:0,spd:P.spd});NAV.AF.push(a);}}
 // ---- 航跡：艦の通った跡に沿って海面に広がる泡の帯（中央の白波＋外へ開く2本の引き波）と、舳先の波 ----
 const NVWT=16;let WKB=null;const WKG=gl.createBuffer();
@@ -2964,16 +2964,20 @@ function navRaidSetup(n){const far=q=>NVISL.every(([x,z,r])=>Math.hypot(q[0]-x,q
  const back=E.filter(e=>e.nv&&e.type==='fighter'&&!e.dead).length;NAV.eRes+=back;E=E.filter(e=>!e.nv);MSL=MSL.filter(m=>!m.en);BL=[];NAV.NB=[];NAV.SH=[];NAV.FK=[];NAV.BM=[];NAV.TP=[];
  NAV.ph='r'+n+'s';NAV.spot=0;NAV.rcT=4;NAV.rc=null;NAV.raid=n;navPlaceP(g.p,[0,0,0]);navHeal();
  nvWingSpawn(n===1);navLaunchStart();}
-function navSpot(){const n=NAV.raid;NAV.spot=1;NAV.ph='r'+n+'a';NAV.tLeft=n===1?90:75;for(const s of NAV.S)if(s.team==='e'&&!s.dead&&!E.includes(s))E.push(s);
+function navSpot(){const n=NAV.raid;NAV.spot=1;NAV.rf=0;NAV.ph='r'+n+'a';NAV.tLeft=n===1?90:75;for(const s of NAV.S)if(s.team==='e'&&!s.dead&&!E.includes(s))E.push(s);
  const cnt=Math.min(NAV.eRes,5+(n===2?Math.min(2,Math.max(0,NAV.eBack||0)):0)),ec=NAV.F.e.c;NAV.eRes-=cnt;
  for(let i=0;i<cnt;i++){const a=i/cnt*6.28+rnd(-.2,.2),r=rnd(250,480),p=[ec[0]+Math.cos(a)*r,rnd(300,460),ec[2]+Math.sin(a)*r];E.push(nvMkF('e',nvKind('e',i),p,sub([P.p[0],p[1],P.p[2]],p)));}
  const tg=NAV.S.filter(s=>s.team==='e'&&!s.dead);let k=0;for(const a of NAV.AF)if(a.wid){a.form=null;a.role='tor';a.as='';a.torT=0;a.ts=tg[(k++*3+1)%tg.length];}
  msg('TALLY HO','敵艦隊発見！ 攻撃開始 — 制限時間 '+NAV.tLeft+'秒',4);SFX.warn();
  radio('spot'+n,"Tally ho! Enemy fleet in sight! All planes, attack! Stay low over the waves, their flak fuses can't track you down there!",'敵艦隊発見！ 全機突撃せよ！ 海面すれすれを飛べ、敵の炸裂弾の信管が誤作動する！',{pri:1,cd:0});
  const v=tg.filter(s=>s.k==='cv'||s.k==='bb');if(P.alive&&v.length)kcTrigger('navSpot',add(v[0].p,[0,10,0]),{intro:1,dual:v.length>1?[v[0],v[1]]:undefined,dlab:v.length>1?['敵'+NVK[v[0].k].n,'敵'+NVK[v[1].k].n]:undefined,txt:['TALLY HO','敵艦隊発見','#ff6a4a'],stopT:.01,dur:3.8,slow:1,push:.2});}
+function navReinf(){NAV.rf=1;const ec=NAV.F.e.c,ac=NAV.F.a.c,d=norm([ac[0]-ec[0],0,ac[2]-ec[2]]),sd=[d[2],0,-d[0]],tg=NAV.S.filter(o=>o.team==='e'&&!o.dead),jp=NAV.side==='jp';
+ for(let i=0;i<3;i++){const p=add(add(add(ec,mul(d,1350)),mul(sd,(i-1)*45)),[0,160+i*8,0]),a=nvMkF('a',nvKind('a',i),p,[-d[0],-.05,-d[2]],{rf:1,role:'tor',as:'',torT:0,ts:tg[(i*4+2)%Math.max(1,tg.length)],hp:14,max:14,call:jp?['七番機','八番機','九番機'][i]:'Charlie '+(i+1),callE:'Charlie '+(i+1)});NAV.AF.push(a);}
+ msg('援軍到着','味方の雷撃隊3機が攻撃に加わる！',3);tone(660,.12,'triangle',.06);setTimeout(()=>tone(880,.15,'triangle',.06),130);
+ radio('reinf',"Charlie flight on station! Three torpedo bombers joining the attack!",'チャーリー隊、到着！ 雷撃機3機、攻撃に加わる！',{pri:1,cd:0});}
 function navWithdraw(){const n=NAV.raid;NAV.ph='r'+n+'w';NAV.esc=0;msg('攻撃終了','攻撃封印 ― 母艦へ帰投せよ',4);tone(660,.2,'triangle',.08);
  radio('wd'+n,"Time's up! All planes, break off and return to the carrier!",'時間だ！ 全機攻撃やめ、母艦へ帰投せよ！',{pri:1,cd:0});
- for(const a of NAV.AF)if(a.wid&&!a.doom){a.role='cap';a.form={lead:P,o:NAV.wing.find(w=>w.id===a.wid).o};}}
+ for(const a of NAV.AF){if(a.wid&&!a.doom){a.role='cap';a.form={lead:P,o:NAV.wing.find(w=>w.id===a.wid).o};}else if(a.rf){a.role='cap';a.form={lead:P,o:[(a.callE.slice(-1)-2)*22,10,-60]};}}}
 function navDoom(){if(NAV.doomed)return;NAV.doomed=1;const bs=NAV.AF.filter(a=>a.doom&&!a.dead);
  if(bs.length)radio('bravo',"Bravo flight, heavy flak! We're getting torn apart!",'ブラボー隊、対空砲火が激しい！ やられる…！',{pri:1,cd:0});
  bs.forEach((a,i)=>G.sq.push({t:G.time+2.5+i*2.6,fn:()=>{if(!NAV.on||a.dead)return;nvFDmg(a,99,'aa');}}));
@@ -3026,7 +3030,7 @@ function nvPhase(dt){const ph=NAV.ph;if(ph==='win'||ph==='lose')return;if(G.stat
  if(ph[0]==='r'&&s==='s'){NAV.rcT-=dt;if(NAV.rcT<=0){const first=!NAV.rc;NAV.rcT=25;const a=rnd(0,6.28),r=rnd(450,850);NAV.rc=[NAV.F.e.c[0]+Math.cos(a)*r,0,NAV.F.e.c[2]+Math.sin(a)*r];
    if(first)radio('rc'+NAV.raid,"Recon plane reports possible enemy contact. Position is rough. You'll have to search the area yourself.",'偵察機より入電。敵艦隊らしき影を発見、ただし位置は不正確。推定海域を自分の目で探せ。',{pri:1,cd:0});else msg('','偵察機より続報 — 推定海域を更新',1.6);}
   if(P.alive&&NAV.S.some(o=>o.team==='e'&&!o.dead&&Math.hypot(P.p[0]-o.p[0],P.p[2]-o.p[2])<1350))navSpot();}
- else if(ph[0]==='r'&&s==='a'){NAV.tLeft-=dt;if(NAV.raid===1&&NAV.tLeft<30)navDoom();if(NAV.tLeft<=0)navWithdraw();}
+ else if(ph[0]==='r'&&s==='a'){NAV.tLeft-=dt;if(!NAV.rf&&NAV.tLeft<=(NAV.raid===1?90:75)/2)navReinf();if(NAV.raid===1&&NAV.tLeft<30)navDoom();if(NAV.tLeft<=0)navWithdraw();}
  else if(ph[0]==='r'&&s==='w'){if(NAV.raid===1)navDoom();if(!NAV.cine&&P.alive){if(!NAV.esc&&!NAV.S.some(o=>o.team==='e'&&!o.dead&&Math.hypot(P.p[0]-o.p[0],P.p[2]-o.p[2])<2200)){NAV.esc=1;msg('離脱成功','母艦へ帰投せよ',3);}if(Math.hypot(P.p[0]-aCv.p[0],P.p[2]-aCv.p[2])<1000)navLandStart();}}
  else if(ph==='fb'){if(!NAV.cine)NAV.lnT-=dt;if(NAV.lnT<=0){NAV.lnT=2.4;const cvs=NAV.S.filter(o=>o.team==='e'&&o.k==='cv'&&!o.dead);if(cvs.length&&NAV.eRes>0&&NAV.EA.length<7)nvLaunch(cvs[(NAV.lc||0)%cvs.length],0);}
   if(NAV.tor<3){NAV.torR-=dt;if(NAV.torR<=0){NAV.tor++;NAV.torR=NAV.tor<3?20:0;msg('','魚雷 装填完了（'+NAV.tor+'/3）',1.2);tone(740,.08,'square',.04);}}
