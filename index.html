@@ -267,7 +267,7 @@ body.touch #hlpb{grid-column:1/-1}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v13.9</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v14.0</span></div>
 <div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><button id="kcb"></button><button id="apb"></button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="hlp" class="pk"><div class="pkb"><div class="pkh">HOW TO PLAY</div><div class="pks">操作方法</div>
@@ -1683,8 +1683,32 @@ function pickVoice2(){if(!RADIO.ok)return null;let vs=[];try{vs=speechSynthesis.
 if(RADIO.ok){try{RADIO.voice=pickVoice();RADIO.voice2=pickVoice2();speechSynthesis.addEventListener?speechSynthesis.addEventListener('voiceschanged',()=>{RADIO.voice=pickVoice();RADIO.voice2=pickVoice2();}):(speechSynthesis.onvoiceschanged=()=>{RADIO.voice=pickVoice();RADIO.voice2=pickVoice2();});}catch(e){RADIO.ok=false;}}
 function radioUnlock(){if(!RADIO.ok||RADIO.mode!=='voice')return;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(e){}}
 function squelch(end){if(!on())return;const b=bus(.32,0,0);nz(end?.13:.09,.55,'bandpass',2400,1700,1.4,b);osc('square',end?1250:1650,end?850:1650,.05,.07,b);}
+// ---- 海戦（日本側）の無線：帝国海軍調の日本語で読み上げ ----
+const NVJPT={nvin:'機動部隊司令部より攻撃隊へ。敵機動部隊は本海域にあり。ただちに索敵に移り、発見しだい撃滅せよ。',
+ rc:'偵察機より入電。敵らしき艦影を認む。位置は不確実なり。推定海域にて目視捜索せよ。',
+ spot:'敵艦隊見ゆ！ 全軍突撃せよ！ 海面すれすれを飛べ、敵の信管は狂うぞ！',
+ wd:'攻撃やめ！ 全機、ただちに母艦へ帰投せよ！',land:'隊長機、着艦を許可す。着艦せよ。',
+ bravo:'第二小隊、敵の弾幕熾烈なり！ もはや、これまで…！',r:'補給完了。敵艦隊は移動せり。ただちに再索敵に移れ。',
+ fb:'皇国の興廃この一戦にあり。各員一層奮励努力せよ！ 全艦全機、突撃せよ！',
+ eatk:'敵機、艦隊に急降下中！ ただちに撃ち落とせ！',ecv:'敵空母撃沈！ 敵機の帰る母艦はもはや無し！',ebb:'敵戦艦、轟沈！ 大戦果なり！',
+ dhit:'直撃！ 敵艦の真上より叩き込んだり！',thit:'魚雷命中！ 敵艦の速力、落ちたり！',
+ win:'敵艦隊、全滅！ 一隻残らず撃沈せり！ 我が方の大勝利なり！',lose:'旗艦、沈没す…。全機に告ぐ、作戦は失敗なり。',
+ pull:'機首を上げよ！ 海面に突っ込むぞ！',oob:'隊長、作戦空域を出たり！ 引き返されたし！',edge:'隊長、作戦空域の端なり。旋回して戻られよ。',
+ ceil:'隊長、高度が高すぎる。水平飛行に戻されよ。',ceilhit:'上昇限度なり！ 高度を下げられよ！',hp:'隊長、被害甚大なり！ ご無理をなさるな！',
+ hit:'隊長機、被弾！ 火を噴いております！ 機首を上げてください！',msl:'敵弾接近！ 回避されたし！',down:'隊長！ 隊長、応答願います！',
+ resp:'隊長、応答願います！ 隊長ーっ！',sar:'隊長…応答なし。…救助隊を出せ。ただちにだ。'};
+const NVJPK=['敵機撃墜！','撃墜確実！ 見事なり！','敵機、火を噴いて墜ちてゆく！','また一機、撃墜せり！'];
+function nvJP(k,ja){const b=k.replace(/\d+$/,'');if(NVJPT[b])return NVJPT[b];
+ if(k==='kill'||k==='gunkill')return NVJPK[Math.random()*NVJPK.length|0];
+ if(k.startsWith('tor_'))return ja.replace('、魚雷投下！','')+'、魚雷発射！ 命中を祈る！';
+ if(k.startsWith('down_'))return ja.replace('、被弾！ 墜ちる！','')+'、被弾！ 無念…あとを頼みます！';
+ if(k.startsWith('cvhit'))return '旗艦被弾！ 損害'+['','小破','中破','大破'][+k.slice(5)||0]+'！ 敵機を近づけるな！';
+ if(k.startsWith('ask'))return ja.replace('が沈む…！','、沈没す…！');if(k==='esk')return ja.replace('撃沈！','撃沈せり！');
+ return ja.replace(/ピクセル1|ピクセルワン/g,'隊長').replace(/だ！/g,'なり！').replace(/しろ/g,'せよ').replace(/ぞ！/g,'ぞ！');}
+function pickVoiceJa(){if(!RADIO.ok)return null;let vs=[];try{vs=speechSynthesis.getVoices().filter(v=>/^ja[-_]/i.test(v.lang));}catch(e){}if(!vs.length)return null;
+ for(const n of['Otoya','Hattori','Microsoft Keita','Microsoft Ichiro','Google 日本語','Kyoko','O-ren','Microsoft Haruka','Microsoft Ayumi']){const v=vs.find(v=>v.name.includes(n));if(v)return v;}return vs[0];}
 function radio(key,en,ja,o={}){const cd=o.cd==null?6:o.cd,now=performance.now()/1000;if(!RADIO.on||G.state==='title')return;if(now-(RADIO.last[key]??-99)<cd)return;RADIO.last[key]=now;
- const it={en,ja,key,who:o.who||''};if(o.pri){RADIO.q=[it];if(RADIO.cur){RADIO.cur=null;try{speechSynthesis.cancel();}catch(e){}}}else{if(RADIO.q.length>=2)RADIO.q.shift();RADIO.q.push(it);}radioNext();}
+ const it={en,ja,key,who:o.who||'',jp:(NAV&&NAV.on&&NAV.side==='jp')?nvJP(key,ja):''};if(o.pri){RADIO.q=[it];if(RADIO.cur){RADIO.cur=null;try{speechSynthesis.cancel();}catch(e){}}}else{if(RADIO.q.length>=2)RADIO.q.shift();RADIO.q.push(it);}radioNext();}
 function rvoice(dur,who){if(!AC||!MS||muted||AC.state!=='running')return;const t0=AC.currentTime+.12,hp=AC.createBiquadFilter(),lp=AC.createBiquadFilter(),out=AC.createGain();
  hp.type='highpass';hp.frequency.value=420;lp.type='lowpass';lp.frequency.value=2700;out.gain.value=.5;hp.connect(lp);lp.connect(out);out.connect(MS);
  const base=who==='BANSHEE'?95:who?175:118;let t=t0;const end=t0+Math.min(dur,7)-.2;
@@ -1694,10 +1718,10 @@ function rvoice(dur,who){if(!AC||!MS||muted||AC.state!=='running')return;const t
   f1.type='bandpass';f1.frequency.value=v[0];f1.Q.value=4;f2.type='bandpass';f2.frequency.value=v[1];f2.Q.value=6;o.connect(f1);o.connect(f2);f1.connect(g);f2.connect(g);g.connect(hp);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(rnd(.55,.9),t+.015);g.gain.setValueAtTime(rnd(.4,.7),t+L*.7);g.gain.linearRampToValueAtTime(0,t+L);o.start(t);o.stop(t+L+.02);
   t+=L+(Math.random()<.2?rnd(.1,.2):rnd(.015,.05));n++;}}
-function radioNext(){if(RADIO.cur||!RADIO.q.length||G.pause)return;const it=RADIO.q.shift();RADIO.cur=it;RADIO.lastSay=performance.now()/1000;const dur=Math.max(2.2,it.en.length*.072);const t0=performance.now()/1000;RADIO.sub={en:it.en,ja:it.ja,t0,end:0,who:it.who};
+function radioNext(){if(RADIO.cur||!RADIO.q.length||G.pause)return;const it=RADIO.q.shift();RADIO.cur=it;RADIO.lastSay=performance.now()/1000;const dur=it.jp?Math.max(2.4,it.jp.length*.15):Math.max(2.2,it.en.length*.072);const t0=performance.now()/1000;RADIO.sub={en:it.jp||it.en,ja:it.jp?'':it.ja,jp:!!it.jp,t0,end:0,who:it.who};
  squelch(0);let fin=false;const done=()=>{if(fin)return;fin=true;if(RADIO.cur===it){RADIO.cur=null;RADIO.lastEnd=performance.now()/1000;squelch(1);}const nw=performance.now()/1000,hold=Math.max(nw,t0+dur);if(RADIO.sub&&RADIO.sub.en===it.en&&!RADIO.sub.end)RADIO.sub.end=hold;setTimeout(radioNext,350+(hold-nw)*1000);}; // 声が出ない端末でも字幕は最低限表示
  if(RADIO.mode==='fx'||!RADIO.ok){rvoice(dur,it.who);setTimeout(done,dur*1000);}
- else if(!muted){try{const u=new SpeechSynthesisUtterance(it.en);u.lang='en-US';const ace=it.who==='BANSHEE';if(ace&&RADIO.voice2){u.voice=RADIO.voice2;u.lang=RADIO.voice2.lang;}else if(RADIO.voice)u.voice=RADIO.voice;u.rate=ace?1.05:it.who?1.18:1.1;u.pitch=ace?.7:it.who?1.15:.85;u.volume=1;u.onend=done;u.onerror=done;
+ else if(!muted){try{const u=new SpeechSynthesisUtterance(it.jp||it.en);u.lang='en-US';const ace=it.who==='BANSHEE';if(it.jp){u.lang='ja-JP';const v=RADIO.vja||(RADIO.vja=pickVoiceJa());if(v){u.voice=v;u.lang=v.lang;}u.rate=it.who?1.12:1.02;u.pitch=it.who?1.1:.75;}else if(ace&&RADIO.voice2){u.voice=RADIO.voice2;u.lang=RADIO.voice2.lang;}else if(RADIO.voice)u.voice=RADIO.voice;if(!it.jp){u.rate=ace?1.05:it.who?1.18:1.1;u.pitch=ace?.7:it.who?1.15:.85;}u.volume=1;u.onend=done;u.onerror=done;
    setTimeout(()=>{try{if(RADIO.cur===it)speechSynthesis.speak(u);}catch(e){done();}},150);setTimeout(done,(dur+4)*1000);}catch(e){setTimeout(done,dur*1000);}}
  else setTimeout(done,dur*1000);}
 function radioPause(p){if(!RADIO.ok)return;if(p){RADIO.q=[];RADIO.cur=null;try{speechSynthesis.cancel();}catch(e){}if(RADIO.sub&&!RADIO.sub.end)RADIO.sub.end=performance.now()/1000;}}
@@ -1780,7 +1804,7 @@ function radioKill(e){RADIO.act=performance.now()/1000;if(e.type==='battleship')
  if(Math.random()<.3){const k=KILLV[Math.random()*KILLV.length|0];radio('kill',k[0],k[1],{cd:7});}}
 function radioTick(){if(G.state!=='play'||G.pause||!P||!P.alive)return;const nowR=performance.now()/1000;
  if(!RADIO.act)RADIO.act=nowR;if(K.Space||K.KeyJ||K.M0||TC.fire||MSL.some(m=>!m.en))RADIO.act=nowR;
- if(G.mode!=='adv'&&!RADIO.cur&&!RADIO.q.length&&!P.oob&&!MSL.some(m=>m.en&&m.tgt===P)&&!E.some(e=>dist(e.p,P.p)<500)&&nowR-RADIO.act>CFG.idleChat&&nowR-Math.max(RADIO.lastEnd||0,(RADIO.lastSay||0)+3)>CFG.idleChat&&(!RADIO.chatAt||nowR-Math.max(RADIO.chatAt,RADIO.lastEnd||0)>CFG.chatGap)){ // 前の雑談が話し終わってから10秒
+ if(G.mode!=='adv'&&G.mode!=='naval'&&!RADIO.cur&&!RADIO.q.length&&!P.oob&&!MSL.some(m=>m.en&&m.tgt===P)&&!E.some(e=>dist(e.p,P.p)<500)&&nowR-RADIO.act>CFG.idleChat&&nowR-Math.max(RADIO.lastEnd||0,(RADIO.lastSay||0)+3)>CFG.idleChat&&(!RADIO.chatAt||nowR-Math.max(RADIO.chatAt,RADIO.lastEnd||0)>CFG.chatGap)){ // 前の雑談が話し終わってから10秒
   if(!RADIO.deck||!RADIO.deck.length){RADIO.deck=CHAT.map((_,i)=>i).sort(()=>Math.random()-.5);}const c=CHAT[RADIO.deck.pop()]; // 全部話し終えるまで同じ雑談は繰り返さない
   radio('chat',c[0],c[1],{cd:CFG.chatGap});RADIO.act=nowR;RADIO.chatAt=nowR;}
  const ma=MSL.some(m=>m.en&&m.tgt===P);if(ma&&!RADIO.ma)radio('msl',"Missile, missile! Break, Pixel One!",'ミサイル接近！回避しろ！',{pri:1,cd:8});RADIO.ma=ma;
@@ -1799,9 +1823,10 @@ function radioTick(){if(G.state!=='play'||G.pause||!P||!P.alive)return;const now
  const low=P.hp<30;if(low&&!RADIO.low)radio('hp',"Pixel One, you're taking heavy damage!",'ピクセル1、被害が大きいぞ！',{cd:15});RADIO.low=low;}
 function radioHud(){const s=RADIO.sub;if(!s||G.state==='title')return;const now=performance.now()/1000;let a=1;if(s.end&&now>s.end){a=clamp(1-(now-s.end)/1.4,0,1);if(a<=0){RADIO.sub=null;return;}}
  const nb=(E.some(e=>e.type==='boss')?1:0)+(E.some(e=>e.type==='carrier')?1:0)+(E.some(e=>e.type==='battleship')?1:0),y=G.kc?(VH>VW?172:62):(VH>VW?172:50)+nb*24, // 体力バーやキルカメラの帯と重ならない位置
- w=Math.min(VW-20,Math.max(210,s.en.length*6.2+24)),x0=VW/2-w/2;hx.globalAlpha=a*.85;hx.fillStyle='rgba(4,18,26,.72)';hx.fillRect(x0,y-12,w,33);hx.fillStyle='#4f8';hx.fillRect(x0,y-12,3,33);hx.globalAlpha=a;
- T(((now*3|0)%2&&!s.end?'● ':'○ ')+(s.who||'SKY CONTROL'),x0+8,y-3,s.who?'#9cf':'#7f9',8,'left');
- T(s.en.slice(0,Math.min(s.en.length,Math.floor((now-s.t0)*24)+1)),VW/2,y+7,'#e8fff0',10,'center');T(s.ja,VW/2,y+17,'#9cb',8,'center');hx.globalAlpha=1;}
+ w=Math.min(VW-20,Math.max(210,s.en.length*(s.jp?10.4:6.2)+24)),x0=VW/2-w/2;hx.globalAlpha=a*.85;hx.fillStyle='rgba(4,18,26,.72)';hx.fillRect(x0,y-12,w,33);hx.fillStyle='#4f8';hx.fillRect(x0,y-12,3,33);hx.globalAlpha=a;
+ T(((now*3|0)%2&&!s.end?'● ':'○ ')+(s.who||(s.jp?'機動部隊司令部':'SKY CONTROL')),x0+8,y-3,s.who?'#9cf':'#7f9',8,'left');
+ if(s.jp){const sh=s.en.slice(0,Math.min(s.en.length,Math.floor((now-s.t0)*9)+1)),cut=s.en.length>30?Math.ceil(s.en.length/2):99;T(sh.slice(0,cut),VW/2,y+6,'#e8fff0',10,'center');if(sh.length>cut)T(sh.slice(cut),VW/2,y+18,'#e8fff0',10,'center');}
+ else{T(s.en.slice(0,Math.min(s.en.length,Math.floor((now-s.t0)*24)+1)),VW/2,y+7,'#e8fff0',10,'center');T(s.ja,VW/2,y+17,'#9cb',8,'center');}hx.globalAlpha=1;}
 function refreshRadioBtn(){const b=$('rdo');if(!b)return;const m=RADIO.ok?RADIO.mode:RADIO.mode==='voice'?'fx':RADIO.mode;b.innerHTML='📻 無線: '+(m==='voice'?'音声読み上げ':m==='fx'?'無線音＋字幕':'OFF')+(m==='voice'&&IOSW?'<br><small style="font-size:9px;color:#fa8">※iPhoneは読み上げ中に効果音が止まります</small>':'');}
 function toggleRadio(){const L=RADIO.ok?['fx','voice','off']:['fx','off'];RADIO.mode=L[(L.indexOf(RADIO.mode)+1)%L.length];STORE.set('pixsky_rmode2',RADIO.mode);STORE.set('pixsky_radio',RADIO.on?'1':'0');if(RADIO.mode!=='voice')try{speechSynthesis.cancel();}catch(e){}if(!RADIO.on)radioStop();refreshRadioBtn();if(G.state==='play')msg('',RADIO.mode==='voice'?'RADIO: VOICE':RADIO.mode==='fx'?'RADIO: FX＋字幕':'RADIO OFF',1);}
 function nextWave(){G.wave++;const w=G.wave;for(let i=0,n=ST.on?Math.ceil(CFG.fighters(w)*1.5):CFG.fighters(w);i<n;i++)spawnFighter();for(let i=0;i<CFG.turrets(w);i++)spawnTurret();
@@ -2898,6 +2923,7 @@ function navStart(){nvInit();NAV.on=1;DUEL.ul=Object.assign({},UL);UL.msl=1;UL.w
  const pk=NVP.find(p=>p.k===NAV.pick)||NVP[0];let sk=skById(pk.id);if(NAV.skinSel==='def')sk=null;else if(NAV.skinSel){const s2=skById(NAV.skinSel);if(s2&&nvOwn(s2.id))sk=s2;}NAV.sk=sk;NAV.side=pk.k==='mustang'?'us':'jp';
  Object.assign(NAV,{ph:'r1s',S:[],AF:[],NB:[],SH:[],FK:[],TP:[],BM:[],FL:[],AA:[],EA:[],F:{},cine:null,tor:2,torR:0,torCd:0,eRes:24,eKill:0,aLost:0,sunkE:0,sunkByP:0,tr:null,spot:0,t0:G.time,tLeft:0,lnT:0,rc:null,rcT:0,doomed:0,atkMsg:0,
   wing:[{id:'A2',sec:'A',ja:'アルファ2',en:'Alpha Two',o:[16,0,-14],alive:1},{id:'A3',sec:'A',ja:'アルファ3',en:'Alpha Three',o:[-16,0,-14],alive:1},{id:'B1',sec:'B',ja:'ブラボー1',en:'Bravo One',o:[52,6,-38],alive:1},{id:'B2',sec:'B',ja:'ブラボー2',en:'Bravo Two',o:[68,6,-52],alive:1},{id:'B3',sec:'B',ja:'ブラボー3',en:'Bravo Three',o:[38,6,-52],alive:1}]});
+ if(NAV.side==='jp')NAV.wing.forEach((w,i)=>w.ja=['二番機','三番機','四番機','五番機','六番機'][i]);
  for(const team of['a','e'])NVSLOT[team].forEach(q=>NAV.S.push(nvMkShip(team,q[2],q[0],q[1])));
  navRaidSetup(1);
   msg('⚓ 大規模海戦','遊撃 1/2 — 敵艦隊を索敵せよ',4);SFX.warn();
