@@ -268,7 +268,7 @@ body.touch #hlpb{grid-column:1/-1}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v15.3</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v15.4</span></div>
 <div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><button id="kcb"></button><button id="apb"></button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="hlp" class="pk"><div class="pkb"><div class="pkh">HOW TO PLAY</div><div class="pks">操作方法</div>
@@ -1405,6 +1405,7 @@ const SFX={
   nz(.03,.7,'bandpass',3200*r,2000,.9,b);nz(.11,.55,'lowpass',1600*r,180,.7,b,0,.001);osc('sine',170*r,48,.09,.8,b);osc('square',2100*r,1500,.015,.05,b,.004);},
  gunR:(v=1,lp=20000,pan=0)=>{if(!on())return;const b=bus(v*.85,pan,.14,lp),r=rnd(.92,1.08); // レトロ機：低く重い「ダッ」
   nz(.045,.75,'bandpass',1500*r,700,.8,b);nz(.17,.7,'lowpass',950*r,110,.6,b,0,.001);osc('sine',118*r,38,.14,1,b);osc('triangle',330*r,140,.04,.22,b,.003);nz(.02,.22,'highpass',4800,4800,.7,b,.035);},
+ splash:(v=1)=>{if(!on())return;const b=bus(v*.7,0,.2,20000);nz(.45,.7,'lowpass',2200,300,.6,b);nz(.18,.5,'bandpass',900,500,.8,b,.02);osc('sine',90,45,.2,.5,b);},
  gunM:(v=1,lp=20000,pan=0)=>{if(!on())return;const b=bus(v*.72,pan,.08,lp),r=rnd(.96,1.04); // 最新機：甲高いバルカンの唸り
   nz(.022,.62,'bandpass',4800*r,3600,1.4,b);nz(.016,.42,'bandpass',5300*r,4000,1.4,b,.021);osc('sawtooth',2600*r,2150,.018,.07,b);osc('sine',240*r,90,.05,.5,b);nz(.06,.33,'lowpass',2700*r,420,.7,b,0,.001);},
  mlaunch:(v=1,lp=20000,pan=0)=>{if(!on())return;const b=bus(v*.8,pan,.3,lp);osc('sine',110,38,.3,.8,b);nz(.2,.7,'lowpass',3000,250,.7,b);
@@ -1529,7 +1530,7 @@ const FRT=[{pal:null,boom:1},{pal:[[.85,.97,1],[.3,.6,1],[.1,.2,.7]],boom:1.15},
 const UV={cruise:()=>72*[1,1.1,1.2,1.3][UL.frame],bspd:()=>138*[1,1.08,1.16,1.28][UL.boost],bdrain:()=>.28/[1,1.25,1.6,2.3][UL.boost],
  lockT:()=>P&&P.od>0?.1:[.55,.42,.3,.18][UL.fcs],lockCone:()=>UL.fcs>=3?.38:.3,mslRange:()=>[1,1.15,1.3,1.45,1.6][UL.msl]||1, // ミサイル系統の強化で射程（ロック距離と飛行時間）が伸びる
  nLock:()=>UL.msl>=4?3:UL.msl===3?CFG.laserN:UL.msl+1,
- gunRate:()=>14*[1,1,1.3,1.7][UL.gun]*(P&&P.od>0?1.5:1),gunHeat:()=>.042*[1,1,.9,.75][UL.gun],gunHome:()=>0,gunAim:()=>{const l=UL.gun||0,A={cone:[.026,.038,.05,.065][l],range:[360,460,560,660][l],lead:[.45,.7,.9,1][l],hm:[.12,.28,.45,.65][l]};if(G.mode==='naval'){A.cone=Math.max(A.cone,.05);A.range=Math.max(A.range,520);A.lead=Math.max(A.lead,.7);A.hm=Math.max(A.hm,.35);}return A;},
+ gunRate:()=>14*[1,1,1.3,1.7][UL.gun]*(P&&P.od>0?1.5:1),gunHeat:()=>.042*[1,1,.9,.75][UL.gun],gunHome:()=>0,gunAim:()=>{const l=UL.gun||0,A={cone:[.03,.048,.067,.087][l],range:[360,460,560,660][l],lead:[.45,.7,.9,1][l],hm:[.12,.28,.45,.65][l]};if(G.mode==='naval'){A.cone=Math.max(A.cone,.067);A.range=Math.max(A.range,520);A.lead=Math.max(A.lead,.7);A.hm=Math.max(A.hm,.35);}return A;},
  warpD:()=>UL.warp>=2?340:280,warpCd:()=>UL.warp>=2?5:9,odDur:()=>UL.od>=2?12:8,odGain:()=>UL.od>=2?1.4:1};
 const hiKey=()=>G.mode==='sd'?'pixsky_hi_sd':'pixsky_hi';
 const mslName=()=>['ミサイル','ツイン','トライ','レーザー','Fミサイル'][UL.msl]||'ミサイル';
@@ -1904,6 +1905,8 @@ e.hp-=d;e.flash=1;if(p)sparks(p);SFX.hit();
   if(G.mode!=='sd'&&G.mode!=='tut'&&e.type!=='fpart'&&!(G.mode==='fort'&&e.type==='fighter')&&G.mode!=='duel'&&G.mode!=='naval'&&G.state==='play'&&P.alive&&!(e.type==='fighter'&&E.some(o=>o.type==='carrier'&&!o.dead))&&!E.some(o=>o!==e&&!o.dead&&o.type===e.type))kcTrigger(e.type,c);}}
 function hurtP(d){if(!P.alive||P.inv>0)return;P.hp-=d;P.lastHit=G.time;G.hurt=Math.min(1,G.hurt+d/25);G.shake=Math.max(G.shake,d/10);SFX.hurt();
  if(TOUCH&&navigator.vibrate)try{navigator.vibrate(Math.min(80,10+d*3));}catch(e){}if(P.hp<=0)killP();}
+function isWater(p){if(CURMAP==='room'||FI.on||ST.on||ADV.on)return false;return groundRaw(p[0],p[2])<.5&&(!BH||bhAt(p[0],p[2])<=.5);}
+function splashFx(p,k){const x=p[0],z=p[2],bv=mul([P.f[0],0,P.f[2]],P.spd*.35);for(let i=0;i<(k>.8?22:6);i++)part([x+rnd(-3,3),.6,z+rnd(-3,3)],add(bv,[rnd(-9,9)*k,rnd(10,28)*k,rnd(-9,9)*k]),rnd(.5,.9),rnd(1.4,2.6)*k+.6,[.93,.97,1],0,24,2.6,.15,0,.85);}
 function killP(){if(!P.alive)return;if(G.mode==='tut'){P.p[1]=Math.max(P.p[1],ground(P.p[0],P.p[2])+260);P.f=norm([P.f[0],.1,P.f[2]]);P.u=norm(sub(UP,mul(P.f,dot(UP,P.f))));P.r=norm(cross(P.f,P.u));P.hp=100;P.inv=2;msg('','墜落！ 地面と高度に注意しよう',2);return;}P.alive=false;P.hp=0;orphan(P);G.state='dead';G.deadT=0;G.orb=Math.atan2(-P.f[2],-P.f[0]);P.landed=false;PWK=null;G.wallFire=null;
  if(P.crashHit){P.crashHit=false;if(!hardCrash())pImpact(true);}
  else{explode(P.p,1.6);SFX.boom(1.4,.8,20000,0,0);P.fall={v:mul(P.f,Math.max(P.spd,60)),sp:(Math.random()<.5?-1:1)*rnd(3.2,4.2),yw:(Math.random()<.5?-1:1)*rnd(1.2,1.8)}; // 空中で撃墜：炎上しながら制御不能のきりもみ落下
@@ -2119,7 +2122,16 @@ function upPlayer(dt){const inv=G.inv?-1:1;
  if((G.kc||G.safeT>0)&&OBST()&&P.alive){const L=Math.max(240,P.spd*1.7);if(clearDist(P.p,P.f,L)<L){const d=avoidDir({f:P.f,p:P.p},P.f,L);P.f=norm(rotTo(P.f,d,3*dt));P.u=norm(sub(P.u,mul(P.f,dot(P.u,P.f))));P.r=norm(cross(P.f,P.u));}
   if(areaR(P.p)>HALF*1.02){P.f=norm(rotTo(P.f,norm([-P.p[0],P.f[1],-P.p[2]]),1.5*dt));P.u=norm(sub(UP,mul(P.f,dot(UP,P.f))));P.r=norm(cross(P.f,P.u));}} // ムービー中・直後は自動で障害物と壁を避ける
  if((FI.on||ST.on)&&P.p[1]<90){const k=clamp((90-P.p[1])/60,0,1);P.f=norm(rotTo(P.f,norm([P.f[0],.5,P.f[2]]),(1+3*k)*dt));P.u=norm(sub(UP,mul(P.f,dot(UP,P.f))));P.r=norm(cross(P.f,P.u));if(P.p[1]<40)P.p[1]+=(40-P.p[1])*Math.min(1,dt*4);if(ST.on)radio('stfloor',"Pull up, Pixel One! You're dropping below the operating ceiling!",'機首を上げろ、ピクセル1！作戦高度を割り込むぞ！',{pri:1,cd:8});else radio('cloudsea',"Pull up! You're sinking into the sea of clouds!",'機首を上げろ！雲海に呑まれるぞ！',{pri:1,cd:8});} // 雲海には落ちない（自動で引き起こす）
- if(P.p[1]<ground(P.p[0],P.p[2])+1.8||slabHit(P.p,1.5)){if(G.mode==='naval'&&(G.kc||G.safeT>0)){P.p[1]=ground(P.p[0],P.p[2])+6;P.f=norm([P.f[0],Math.max(P.f[1],.03),P.f[2]]);P.u=norm(sub(UP,mul(P.f,dot(UP,P.f))));P.r=norm(cross(P.f,P.u));}else if(G.kc||G.safeT>0){P.p=madd(P.p,P.f,-P.spd*dt*2);P.p[1]=Math.max(P.p[1]+6,ground(P.p[0],P.p[2])+8);P.f=norm(add(P.f,[0,.8,0]));P.u=norm(sub(UP,mul(P.f,dot(UP,P.f))));P.r=norm(cross(P.f,P.u));}else{P.inv=0;P.crashHit=true;hurtP(999);return;}}
+ P.wet=Math.max(0,(P.wet||0)-dt*.7);
+ if(P.p[1]<ground(P.p[0],P.p[2])+1.8||slabHit(P.p,1.5)){const dive=-P.f[1],onW=!(G.kc||G.safeT>0)&&P.alive&&isWater(P.p)&&!slabHit(P.p,1.5);
+  if(onW&&dive<.22){ // 水切り：浅い角度なら水面で跳ね返る（減速）。押し込み続ける・角度が深いと沈没
+   P.wet+=dt*1.6+Math.max(0,-P.cp)*dt*3.4+Math.max(0,dive)*.9+(P.spd<60?dt*3:0);
+   if(P.wet>2){P.inv=0;P.crashHit=true;msg('','沈没！',1.5);hurtP(999);return;}
+   const first=G.time-(P.wetT||-9)>.4;P.wetT=G.time;P.p[1]=1.8;P.f=norm([P.f[0],Math.max(.03,dive*.45),P.f[2]]);P.u=norm(sub(P.u,mul(P.f,dot(P.u,P.f))));P.r=norm(cross(P.f,P.u));
+   P.spd=Math.max(35,P.spd*(1-dt*.9)-Math.max(0,dive)*70);G.shake=Math.max(G.shake,first?.5:.18);
+   if(first){SFX.splash(1);splashFx(P.p,1);if(TOUCH&&navigator.vibrate)try{navigator.vibrate(40);}catch(e){}if(G.time-(P.wetMsg||-9)>4){P.wetMsg=G.time;msg('','着水注意！機首を上げろ',1.2);}}
+   else if(G.time-(P.splT||0)>.05){P.splT=G.time;splashFx(P.p,.45);}
+  }else if(G.mode==='naval'&&(G.kc||G.safeT>0)){P.p[1]=ground(P.p[0],P.p[2])+6;P.f=norm([P.f[0],Math.max(P.f[1],.03),P.f[2]]);P.u=norm(sub(UP,mul(P.f,dot(UP,P.f))));P.r=norm(cross(P.f,P.u));}else if(G.kc||G.safeT>0){P.p=madd(P.p,P.f,-P.spd*dt*2);P.p[1]=Math.max(P.p[1]+6,ground(P.p[0],P.p[2])+8);P.f=norm(add(P.f,[0,.8,0]));P.u=norm(sub(UP,mul(P.f,dot(UP,P.f))));P.r=norm(cross(P.f,P.u));}else{P.inv=0;P.crashHit=true;hurtP(999);return;}}
  {const hr=areaR(P.p);P.oob=hr>HALF*1.15;if(P.oob){P.oobT+=dt;P.auto=true;}else P.oobT=0;if(P.auto&&hr<HALF*.95)P.auto=false;} // エリア外：ダメージなし・自動操縦で中心へ
  P.gunT-=dt;P.heat=Math.max(0,P.heat-dt*(G.mode==='naval'?.56:.42));if(P.over&&P.heat<.3)P.over=false;
  if(!G.kc&&(K.Space||K.KeyJ||K.M0||TC.fire)&&!P.over&&P.gunT<=0&&!navNoAtk()){P.gunT=1/(UV.gunRate()*(G.mode==='naval'?1.18:1));if(P.od<=0){P.heat+=UV.gunHeat();if(P.heat>=1){P.heat=1;P.over=true;}}P.gs*=-1;
@@ -2197,7 +2209,7 @@ function upEnemies(dt){for(const e of E){e.flash=Math.max(0,e.flash-dt*6);if(e.n
  const big_=e.type==='boss'||e.type==='carrier'||e.type==='battleship';
  if(P.alive&&!e.dead&&e.type!=='turret'&&e.type!=='weak')for(const[c,r]of hitSpheres(e))if(dist(c,P.p)<r+3){hurtE(e,big_?0:99);P.inv=0;hurtP(big_?999:CFG.dmgRam);break;}}
  E=E.filter(e=>!e.dead);}
-function upShots(dt){if(dt>0)for(const e of E){if(e.lp){const iv=mul(sub(e.p,e.lp),1/dt);if(len(iv)<900)e.vm=e.vm?lerp(e.vm,iv,.3):iv;}e.lp=e.p.slice();} // 敵の実速度を計測（偏差射撃用）
+function upShots(dt){if(dt>0)for(const e of E){if(e.pp0){const iv=mul(sub(e.p,e.pp0),1/dt);if(len(iv)<900)e.vm=e.vm?lerp(e.vm,iv,.3):iv;}e.pp0=e.p.slice();} // 敵の実速度を計測（偏差射撃用）
  for(const b of BL){if(b.tg&&!b.en){const e=b.tg;if(e.dead||e.hp<=0)b.tg=null;else{const sp=len(b.v),dv=mul(b.v,1/sp),c=hitSpheres(e)[0][0],dc=sub(c,b.p),L=len(dc),ap=madd(c,e.vm||[0,0,0],L/sp),td=norm(sub(ap,b.p));
    if(dot(dc,dv)<0||dot(td,dv)<.985)b.tg=null;else b.v=mul(rotTo(dv,td,b.h*dt),sp);}} // 狙った敵へだけ、ごく緩く補正（ミサイルのようには曲がらない）
   const a=b.p;b.p=madd(b.p,b.v,dt);b.life-=dt;
