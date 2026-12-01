@@ -268,7 +268,7 @@ body.touch #hlpb{grid-column:1/-1}
 <div class="eb"><button id="endC">▶ 続けてプレイ（WAVE 11〜）</button><button id="endT">タイトルへ</button></div></div>
 <div id="ov" class="show"><button id="tub" title="チュートリアル">🎓</button><div class="panel">
 <div class="logo">PIXEL<b>SKY</b></div>
-<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v15.2</span></div>
+<div class="tag">8BIT 3D FLIGHT COMBAT <span class="ver">v15.3</span></div>
 <div id="ovMsg"></div>
 <div id="mapSel" style="display:none"></div><button id="rsm" style="display:none">▶ RESUME</button><div class="tiles2" id="advWrap"><button id="srb" class="big"><span class="bt"><b>▶ 出撃</b><i>SORTIE</i></span><small>ノーマル／サドンデス</small><em id="srMap"></em></button><button id="msb" class="big"><span class="bt"><b>🎯 ミッション</b><i>MISSION</i></span><small>アドベンチャー／要塞攻略<br>VS ACE／大規模海戦</small><em>特別作戦</em></button></div><button id="hgb" class="hgs"><span class="hgi">🛠</span><b>HANGAR</b><small>機体強化</small><em id="hgCr"></em><span id="hgBadge" class="badge"></span></button><div class="sub3g"><button id="vwb"></button><button id="invb"></button><button id="kcb"></button><button id="apb"></button><button id="gyb" style="display:none">📱 ジャイロ操作: OFF</button><button id="rdo"></button><button id="hlpb">❔ 操作方法</button></div><div id="gym" class="hint" style="display:none;margin-top:4px"></div><div id="crd2"></div>
 <div id="hlp" class="pk"><div class="pkb"><div class="pkh">HOW TO PLAY</div><div class="pks">操作方法</div>
@@ -1513,7 +1513,7 @@ const UPG=[
  {id:'msl',name:'ミサイル',tag:'ミサイル系',lv:['ツインミサイル','トライミサイル','ライトニングレーザー','ファンネルミサイル'],cost:[600,1800,12000,22000],
   d:['常に2発同時発射。ロックした敵へ振り分け、1機なら2発とも集中。射程+15%','常に3発同時発射。ロックした敵へ振り分け、1機なら3発とも集中。射程+30%','光速ビーム。最大3機ロック（弾数を1使う）。ロックが少ないほどビームが束ねられ強力に（3機:1本ずつ／2機:1.5倍×2本／1機:3倍の極太1本）。ほぼ回避不能。射程+45%','3発を機体の後方へ射出。鋭く5〜6回、不規則に折れ曲がりながら、それぞれ別の敵へ。ロック中の敵を優先し、標的が先に落ちたら次の敵へ向かう。射程+60%']},
  {id:'gun',name:'スマートガン',tag:'機銃',lv:['SG-1','SG-2','SG-3'],cost:[500,1500,4000],
-  d:['照準補正：発射時に照準内の敵へ狙いを合わせる（偏差射撃・中）','照準補正の範囲・偏差精度アップ・連射+30%','照準補正最大（広範囲・偏差ほぼ正確）・連射+70%・熱がたまりにくい']},
+  d:['照準補正：照準のごく近くの敵へ狙いを合わせる（偏差射撃）','照準補正の範囲・偏差精度アップ・連射+30%','照準補正最大（偏差ほぼ正確）・連射+70%・熱がたまりにくい']},
  {id:'warp',name:'ブリンクドライブ',tag:'ワープ',lv:['BLINK','BLINK+'],cost:[2000,4500],
   d:['G／WARPボタンで前方へ瞬間移動。追ってくる敵ミサイルを振り切る（再使用9秒）','ワープ距離+20%・再使用5秒']},
  {id:'flare',name:'フレア',tag:'フレア',lv:['FLARE-II','AUTO FLARE'],cost:[2500,7000],
@@ -1529,7 +1529,7 @@ const FRT=[{pal:null,boom:1},{pal:[[.85,.97,1],[.3,.6,1],[.1,.2,.7]],boom:1.15},
 const UV={cruise:()=>72*[1,1.1,1.2,1.3][UL.frame],bspd:()=>138*[1,1.08,1.16,1.28][UL.boost],bdrain:()=>.28/[1,1.25,1.6,2.3][UL.boost],
  lockT:()=>P&&P.od>0?.1:[.55,.42,.3,.18][UL.fcs],lockCone:()=>UL.fcs>=3?.38:.3,mslRange:()=>[1,1.15,1.3,1.45,1.6][UL.msl]||1, // ミサイル系統の強化で射程（ロック距離と飛行時間）が伸びる
  nLock:()=>UL.msl>=4?3:UL.msl===3?CFG.laserN:UL.msl+1,
- gunRate:()=>14*[1,1,1.3,1.7][UL.gun]*(P&&P.od>0?1.5:1),gunHeat:()=>.042*[1,1,.9,.75][UL.gun],gunHome:()=>0,gunAim:()=>{const l=UL.gun||0,A={cone:[.045,.085,.125,.17][l],range:[380,520,680,880][l],lead:[.4,.65,.88,1][l],hm:[.16,.4,.7,1.05][l]};if(G.mode==='naval'){A.cone=Math.max(A.cone,.1);A.range=Math.max(A.range,560);A.lead=Math.max(A.lead,.65);A.hm=Math.max(A.hm,.5);}return A;},
+ gunRate:()=>14*[1,1,1.3,1.7][UL.gun]*(P&&P.od>0?1.5:1),gunHeat:()=>.042*[1,1,.9,.75][UL.gun],gunHome:()=>0,gunAim:()=>{const l=UL.gun||0,A={cone:[.026,.038,.05,.065][l],range:[360,460,560,660][l],lead:[.45,.7,.9,1][l],hm:[.12,.28,.45,.65][l]};if(G.mode==='naval'){A.cone=Math.max(A.cone,.05);A.range=Math.max(A.range,520);A.lead=Math.max(A.lead,.7);A.hm=Math.max(A.hm,.35);}return A;},
  warpD:()=>UL.warp>=2?340:280,warpCd:()=>UL.warp>=2?5:9,odDur:()=>UL.od>=2?12:8,odGain:()=>UL.od>=2?1.4:1};
 const hiKey=()=>G.mode==='sd'?'pixsky_hi_sd':'pixsky_hi';
 const mslName=()=>['ミサイル','ツイン','トライ','レーザー','Fミサイル'][UL.msl]||'ミサイル';
@@ -1570,7 +1570,7 @@ let GAT=null;function gunAimDir(o){GAT=null;const A=UV.gunAim(),nv=G.mode==='nav
  for(const e of E){if(nv&&e.type==='nship')continue;if(e.dead||e.type==='fpart')continue;const c=hitSpheres(e)[0][0],d=sub(c,o),L=len(d);if(L>A.range||L<8)continue;const k=dot(d,P.f)/L;if(k>bc){bc=k;best=[e,c];}}
  if(!best)return null;const[e,c]=best,vt=e.vm||e.v||(e.f&&e.spd?mul(e.f,e.spd):[0,0,0]);GAT=e;const rv=sub(mul(vt,A.lead),mul(P.f,P.spd));let t=len(sub(c,o))/540,ap=c;
  for(let i=0;i<4;i++){ap=madd(c,rv,t);t=len(sub(ap,o))/540;}
- return rotTo(P.f,norm(sub(ap,o)),A.cone*1.3+.2*A.lead);}
+ return rotTo(P.f,norm(sub(ap,o)),A.cone+.16*A.lead);}
 function tq(A,B,S,fa,fb,c,k){if(TT){const t=TO;TO=TC_;tq0(TBC,A,B,S,fa,fb,c,k);TC_=TO;TO=t;}else tq0(TBF,A,B,S,fa,fb,c,k);}
 function tq0(TBF,A,B,S,fa,fb,c,k){if(TO+48>TBF.length||k<=.004)return;const r=c[0]*k,g=c[1]*k,bl=c[2]*k,V=[[A,-1,fa],[A,1,fa],[B,1,fb],[A,-1,fa],[B,1,fb],[B,-1,fb]];
  for(const[p,q,f]of V){TBF[TO++]=p[0]+S[0]*q;TBF[TO++]=p[1]+S[1]*q;TBF[TO++]=p[2]+S[2]*q;TBF[TO++]=f;TBF[TO++]=q;TBF[TO++]=r;TBF[TO++]=g;TBF[TO++]=bl;}}
@@ -2199,7 +2199,7 @@ function upEnemies(dt){for(const e of E){e.flash=Math.max(0,e.flash-dt*6);if(e.n
  E=E.filter(e=>!e.dead);}
 function upShots(dt){if(dt>0)for(const e of E){if(e.lp){const iv=mul(sub(e.p,e.lp),1/dt);if(len(iv)<900)e.vm=e.vm?lerp(e.vm,iv,.3):iv;}e.lp=e.p.slice();} // 敵の実速度を計測（偏差射撃用）
  for(const b of BL){if(b.tg&&!b.en){const e=b.tg;if(e.dead||e.hp<=0)b.tg=null;else{const sp=len(b.v),dv=mul(b.v,1/sp),c=hitSpheres(e)[0][0],dc=sub(c,b.p),L=len(dc),ap=madd(c,e.vm||[0,0,0],L/sp),td=norm(sub(ap,b.p));
-   if(dot(dc,dv)<0||dot(td,dv)<.93)b.tg=null;else b.v=mul(rotTo(dv,td,b.h*dt),sp);}} // 狙った敵へだけ、ごく緩く補正（ミサイルのようには曲がらない）
+   if(dot(dc,dv)<0||dot(td,dv)<.985)b.tg=null;else b.v=mul(rotTo(dv,td,b.h*dt),sp);}} // 狙った敵へだけ、ごく緩く補正（ミサイルのようには曲がらない）
   const a=b.p;b.p=madd(b.p,b.v,dt);b.life-=dt;
   if(b.en){if(P.alive&&P.inv<=0&&segHit(a,b.p,P.p,b.r||4)){b.life=0;hurtP(b.dmg||CFG.dmgBullet);if(b.big)explode(b.p,.9);}else if(b.big&&b.p[1]<ground(b.p[0],b.p[2])){b.life=0;explode(b.p,.8);}}
   else{for(const e of E){if(b.life<=0)break;for(const[c,r]of hitSpheres(e))if(segHit(a,b.p,c,r+.5)){if(e.ace&&!aceGunHit(e))break;b.life=0;hurtE(e,1,b.p);break;}}
